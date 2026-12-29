@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -456,6 +457,27 @@
     <img id="lightbox-img" src="" alt="Full Preview" class="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()" />
   </div>
 
+  <!-- ==================== MODAL: IN-APP FILE VIEWER (PDF / TEXT / IMAGE) ==================== -->
+  <div id="file-viewer-modal" class="hidden fixed inset-0 z-[96] bg-slate-950/90 backdrop-blur-sm flex flex-col p-3 sm:p-5" onclick="app.closeModal('file-viewer-modal')">
+    <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 text-white mb-3" onclick="event.stopPropagation()">
+      <div class="min-w-0">
+        <h4 id="fv-title" class="text-sm sm:text-base font-extrabold truncate"></h4>
+        <p id="fv-subtitle" class="text-[11px] text-slate-300 truncate"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="fv-download" href="#" download class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-download"></i><span>Download</span>
+        </a>
+        <button onclick="app.closeModal('file-viewer-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div id="fv-body" class="w-full max-w-6xl mx-auto flex-1 bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex items-center justify-center" onclick="event.stopPropagation()">
+      <!-- Dynamic preview content injected here -->
+    </div>
+  </div>
+
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -793,6 +815,53 @@
         $("lightbox-download").href = item.file.dataUrl;
         $("lightbox-download").download = item.file.name || "image.jpg";
         $("lightbox-modal").classList.remove("hidden");
+      },
+
+      openFileViewer(sourceType, id) {
+        const record = sourceType === "pm"
+          ? state.packingDrawings.find(x => x.id === id)
+          : state.items.find(x => x.id === id);
+        if (!record || !record.file?.dataUrl) return;
+
+        const file = record.file;
+        $("fv-title").textContent = record.title;
+        $("fv-subtitle").textContent = `${file.name || 'File'} • ${formatBytes(file.size)}`;
+        $("fv-download").href = file.dataUrl;
+        $("fv-download").download = file.name || "file";
+
+        const body = $("fv-body");
+        const mime = (file.type || "").toLowerCase();
+        const nameLower = (file.name || "").toLowerCase();
+
+        if (file.isImage || mime.startsWith("image/")) {
+          body.innerHTML = `<img src="${file.dataUrl}" alt="${escapeHtml(record.title)}" class="max-h-full max-w-full object-contain p-2" />`;
+        } else if (mime === "application/pdf" || nameLower.endsWith(".pdf")) {
+          body.innerHTML = `<iframe src="${file.dataUrl}" class="w-full h-full border-0 bg-white"></iframe>`;
+        } else if (mime.startsWith("text/") || nameLower.endsWith(".txt") || nameLower.endsWith(".csv") || nameLower.endsWith(".json") || nameLower.endsWith(".log")) {
+          try {
+            const base64Part = file.dataUrl.split(",")[1] || "";
+            const decoded = decodeURIComponent(escape(atob(base64Part)));
+            body.innerHTML = `<pre class="w-full h-full overflow-auto p-5 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-900 whitespace-pre-wrap">${escapeHtml(decoded)}</pre>`;
+          } catch (e) {
+            body.innerHTML = `<div class="p-8 text-center text-slate-600 dark:text-slate-300 space-y-3"><i class="fa-solid fa-file-lines text-4xl text-slate-400"></i><p class="text-sm font-bold">Could not render text preview.</p><a href="${file.dataUrl}" download="${escapeHtml(file.name || 'file')}" class="inline-block px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Download File</a></div>`;
+          }
+        } else {
+          body.innerHTML = `
+            <div class="p-8 text-center text-slate-700 dark:text-slate-200 space-y-4 max-w-md">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl text-teal-600">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div>
+                <h5 class="text-base font-extrabold">${escapeHtml(file.name || 'Attached File')}</h5>
+                <p class="text-xs text-slate-500 mt-1">This file type (${escapeHtml(mime || 'document')}) cannot be previewed directly inside the browser. Tap below to download and open it.</p>
+              </div>
+              <a href="${file.dataUrl}" download="${escapeHtml(file.name || 'file')}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">
+                <i class="fa-solid fa-download"></i>Download File
+              </a>
+            </div>
+          `;
+        }
+        $("file-viewer-modal").classList.remove("hidden");
       },
 
       openAddPackingMachineModal() {
@@ -1377,12 +1446,13 @@
                 return `
                   <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
                     ${isImg ? `
-                      <div onclick="app.openLightbox('${item.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
+                      <div onclick="app.openFileViewer('item', '${item.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
                         <img src="${item.file.dataUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       </div>
                     ` : item.file ? `
-                      <div class="h-32 ${sec.lightBg} flex items-center justify-center ${sec.text} text-4xl">
+                      <div onclick="app.openFileViewer('item', '${item.id}')" class="h-32 ${sec.lightBg} cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center ${sec.text} text-4xl gap-1">
                         <i class="fa-solid fa-file-lines"></i>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider">Tap to Open</span>
                       </div>
                     ` : ''}
                     <div class="p-4 flex-1 flex flex-col gap-2">
@@ -1412,9 +1482,14 @@
                       <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <p class="text-[10px] text-slate-400">By ${escapeHtml(item.uploadedBy || 'Admin')} • ${dateStr}</p>
                         ${item.file?.dataUrl ? `
-                          <a href="${item.file.dataUrl}" download="${escapeHtml(item.file.name || 'file')}" class="px-3 py-1.5 rounded-xl bg-[#0047AB] hover:bg-blue-800 text-white text-[11px] font-bold">
-                            <i class="fa-solid fa-download mr-1"></i>Download
-                          </a>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="app.openFileViewer('item', '${item.id}')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-eye mr-1"></i>Open
+                            </button>
+                            <a href="${item.file.dataUrl}" download="${escapeHtml(item.file.name || 'file')}" class="px-3 py-1.5 rounded-xl bg-[#0047AB] hover:bg-blue-800 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-download mr-1"></i>Download
+                            </a>
+                          </div>
                         ` : ''}
                       </div>
                     </div>
@@ -1534,12 +1609,13 @@
                 return `
                   <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
                     ${isImg ? `
-                      <div onclick="app.openPmLightbox('${d.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
+                      <div onclick="app.openFileViewer('pm', '${d.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
                         <img src="${d.file.dataUrl}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       </div>
                     ` : `
-                      <div class="h-32 bg-teal-50 dark:bg-teal-950/30 flex items-center justify-center text-teal-600 text-4xl">
+                      <div onclick="app.openFileViewer('pm', '${d.id}')" class="h-32 bg-teal-50 dark:bg-teal-950/30 cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center text-teal-600 text-4xl gap-1">
                         <i class="fa-solid fa-file-pdf"></i>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider">Tap to Open</span>
                       </div>
                     `}
                     <div class="p-4 flex-1 flex flex-col gap-2">
@@ -1555,9 +1631,14 @@
                       <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <p class="text-[10px] text-slate-400">By ${escapeHtml(d.uploadedBy || 'Admin')} • ${dateStr}</p>
                         ${d.file?.dataUrl ? `
-                          <a href="${d.file.dataUrl}" download="${escapeHtml(d.file.name || 'drawing')}" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
-                            <i class="fa-solid fa-download mr-1"></i>Download
-                          </a>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="app.openFileViewer('pm', '${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-eye mr-1"></i>Open
+                            </button>
+                            <a href="${d.file.dataUrl}" download="${escapeHtml(d.file.name || 'drawing')}" class="px-3 py-1.5 rounded-xl bg-[#0047AB] hover:bg-blue-800 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-download mr-1"></i>Download
+                            </a>
+                          </div>
                         ` : ''}
                       </div>
                     </div>
@@ -1980,3 +2061,4 @@
   </script>
 </body>
 </html>
+```
