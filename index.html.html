@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLD FINISHING LINE DETAILS | Jindal Stainless Limited</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            jsl: {
+              blue: '#0047AB',
+              navy: '#0B2545',
+              gold: '#F59E0B',
+              orange: '#EA580C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes splashProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .splash-bar {
+      animation: splashProgress 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- ==================== 2-SECOND WELCOME / SPLASH SCREEN ==================== -->
+  <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#06182c] via-[#0B2545] to-[#0047AB] text-white px-6 text-center transition-opacity duration-500">
+    <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shadow-2xl mb-6">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white font-extrabold text-xl tracking-tight shadow-lg">
+        JSL
+      </div>
+    </div>
+    <p class="text-amber-400 font-bold tracking-[0.2em] text-xs sm:text-sm uppercase mb-2">
+      Jindal Stainless — Old Finishing
+    </p>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 drop-shadow-md">
+      OLD FINISHING LINE DETAILS
+    </h1>
+    <p class="text-slate-200 text-sm sm:text-base max-w-md mb-8">
+      Developed by <span class="font-bold text-white">Jaganjyoti Nanda</span> (Emp ID: <span class="font-bold text-amber-300">90012527</span>)
+    </p>
+    <div class="w-64 sm:w-80 h-2 bg-white/20 rounded-full overflow-hidden shadow-inner">
+      <div class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 rounded-full splash-bar"></div>
+    </div>
+    <p class="text-xs text-slate-300 mt-3 tracking-wide">Initializing secure workspace...</p>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0B2545] via-[#0d356e] to-[#0047AB] p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-white/20 dark:border-slate-800 p-6 sm:p-8 animate-fade">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-4 py-1.5 rounded-full mb-4">
+          <span class="font-extrabold text-[#0047AB] dark:text-amber-400 text-sm">JSL</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Old Finishing</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Old Finishing Line Details</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Sign in with your JSL Employee ID &amp; Password</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee ID</label>
+          <div class="relative">
+            <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="login-emp-id" type="text" required placeholder="e.g. 90012527"
+              class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0047AB] focus:border-transparent outline-none transition" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="login-password" type="password" required placeholder="Default: JSL@<EmpID>"
+              class="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0047AB] focus:border-transparent outline-none transition" />
+            <button type="button" id="toggle-login-pwd" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div id="login-error" class="hidden text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2"></div>
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] hover:from-[#0056d2] hover:to-[#123663] text-white font-bold shadow-lg shadow-blue-900/30 transition active:scale-[0.99]">
+          <i class="fa-solid fa-right-to-bracket mr-2"></i>Sign In to Line Details
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          Default password format: <span class="font-mono font-bold text-slate-700 dark:text-slate-200">JSL@&lt;EmpID&gt;</span>
+        </p>
+        <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+          Developed by Jaganjyoti Nanda (90012527) • Jindal Stainless Limited
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col pb-20">
+
+    <!-- Sticky Header (Distinct Teal / Emerald Theme) -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-[#0f172a] via-[#0f766e] to-[#047857] text-white shadow-lg border-b border-emerald-400/20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
+        <!-- Top Row -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="app.navigate('home')">
+            <div class="bg-white text-[#0f766e] font-extrabold text-xs px-2.5 py-1.5 rounded-xl shadow flex items-center gap-1 shrink-0">
+              <span>JSL</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold text-emerald-200 uppercase tracking-wider leading-none">Old Finishing</div>
+              <div class="text-sm sm:text-base font-extrabold truncate leading-tight">Line Details</div>
+            </div>
+            <!-- Live Sync Pill -->
+            <div id="sync-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold shrink-0">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="sync-text">Local Mode</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Mobile Sync Dot -->
+            <div id="sync-pill-mobile" class="sm:hidden flex items-center gap-1 px-2 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold">
+              <span id="sync-dot-mobile" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="sync-text-mobile">Local</span>
+            </div>
+            <button id="theme-toggle-btn" title="Toggle Dark Mode"
+              class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+              <i class="fa-solid fa-moon text-amber-300 dark:hidden"></i>
+              <i class="fa-solid fa-sun text-amber-300 hidden dark:inline"></i>
+            </button>
+            <button onclick="app.navigate('settings')"
+              class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/20 rounded-xl px-2.5 py-1.5 transition">
+              <div id="header-user-avatar" class="w-6 h-6 rounded-lg bg-amber-400 text-[#0B2545] font-extrabold text-xs flex items-center justify-center">J</div>
+              <span id="header-user-role" class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-[#0B2545]">ADMIN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input id="global-search-input" type="text" placeholder="Search any Line (SPM, CRS 1, HRCTL), Snap, Drawing, Password, or File..."
+            class="w-full pl-10 pr-10 py-2 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm shadow-inner outline-none focus:ring-2 focus:ring-amber-400" />
+          <button id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <!-- Dynamic views rendered here -->
+    </main>
+
+    <!-- Footer Credit -->
+    <footer class="max-w-7xl w-full mx-auto px-4 pb-6 pt-2 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 shadow-sm">
+        <span class="font-bold text-[#0047AB] dark:text-amber-400">Old Finishing Line Details</span>
+        <span>•</span>
+        <span>Developed by <strong class="text-slate-900 dark:text-white">Jaganjyoti Nanda</strong> (90012527)</span>
+        <span>•</span>
+        <span>Jindal Stainless Limited – Old Finishing</span>
+      </div>
+    </footer>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 glass-card border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+        <button data-nav="home" onclick="app.navigate('home')" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0047AB]">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span>Lines</span>
+        </button>
+        <button data-nav="upload" onclick="app.openQuickUploadModal()" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0047AB]">
+          <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+          <span>Upload</span>
+        </button>
+        <button data-nav="search" onclick="app.focusSearch()" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0047AB]">
+          <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          <span>Search</span>
+        </button>
+        <button data-nav="settings" onclick="app.navigate('settings')" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0047AB]">
+          <i class="fa-solid fa-gear text-lg"></i>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD / ADD ITEM ==================== -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white" id="upload-modal-title">Add Item / Upload File</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Pictures are auto-compressed for fast Live Sync.</p>
+        </div>
+        <button onclick="app.closeModal('upload-modal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="upload-form" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Line *</label>
+            <select id="upload-line" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Section (Point 1–6) *</label>
+            <select id="upload-section" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Title / Name *</label>
+          <input id="upload-title" type="text" required placeholder="e.g. Main HMI Screen / Electrical Drawing"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Description / Notes</label>
+          <textarea id="upload-desc" rows="2" placeholder="Optional details, remarks, or revision notes..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+        <div id="password-extra-fields" class="hidden space-y-3 p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Optional Credential Details</p>
+          <input id="upload-sys-name" type="text" placeholder="System / Machine Name"
+            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="upload-sys-user" type="text" placeholder="Username / ID"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm outline-none" />
+            <input id="upload-sys-pass" type="text" placeholder="Password / PIN"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm font-mono outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Upload Picture or File (Optional)</label>
+          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
+              <i class="fa-solid fa-cloud-arrow-up text-2xl text-teal-600 dark:text-teal-400 mb-1"></i>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG) or File (PDF, DOC, XLS, ZIP)</p>
+            </div>
+            <input id="upload-file-input" type="file" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.csv" />
+          </label>
+          <div id="upload-preview-wrap" class="hidden mt-3 flex items-center gap-3 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <img id="upload-preview-img" class="hidden w-14 h-14 object-cover rounded-lg" alt="preview" />
+            <div id="upload-preview-icon" class="hidden w-12 h-12 rounded-lg bg-teal-600/10 text-teal-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="upload-preview-name" class="text-xs font-bold truncate"></p>
+              <p id="upload-preview-size" class="text-[11px] text-slate-500"></p>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] text-white font-bold shadow-lg hover:opacity-95 transition">
+          <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Save &amp; Sync
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD PACKING MACHINE (ADMIN) ==================== -->
+  <div id="add-packing-machine-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-teal-700 dark:text-teal-400">
+          <i class="fa-solid fa-boxes-packing mr-2"></i>Add Packing Machine
+        </h3>
+        <button onclick="app.closeModal('add-packing-machine-modal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="add-packing-machine-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Machine Name *</label>
+          <input id="new-pm-name" type="text" required placeholder="e.g. Auto Strapping Machine 1 / Wrapping Line"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Location / Description</label>
+          <input id="new-pm-desc" type="text" placeholder="e.g. Packing Bay A / Coil Packing"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold shadow-lg hover:opacity-95 transition">
+          <i class="fa-solid fa-plus mr-2"></i>Save Packing Machine
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD PACKING DRAWING ==================== -->
+  <div id="upload-pm-drawing-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-lg font-extrabold text-teal-700 dark:text-teal-400">Upload Machine Drawing</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="pm-upload-subtitle">Attach schematic, PDF, or drawing picture</p>
+        </div>
+        <button onclick="app.closeModal('upload-pm-drawing-modal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="upload-pm-drawing-form" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Drawing Title *</label>
+          <input id="pm-dwg-title" type="text" required placeholder="e.g. Pneumatic Circuit / Electrical Layout"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Notes / Revision</label>
+          <textarea id="pm-dwg-desc" rows="2" placeholder="Optional notes or revision number..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Choose Drawing File / Picture *</label>
+          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-teal-300 dark:border-teal-800 rounded-2xl cursor-pointer bg-teal-50/50 dark:bg-teal-950/20 hover:bg-teal-50 transition">
+            <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
+              <i class="fa-solid fa-compass-drafting text-2xl text-teal-600 dark:text-teal-400 mb-1"></i>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG, WEBP) or File (PDF, CAD, ZIP)</p>
+            </div>
+            <input id="pm-dwg-file-input" type="file" required class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.csv" />
+          </label>
+          <div id="pm-dwg-preview-wrap" class="hidden mt-3 flex items-center gap-3 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <img id="pm-dwg-preview-img" class="hidden w-14 h-14 object-cover rounded-lg" alt="preview" />
+            <div id="pm-dwg-preview-icon" class="hidden w-12 h-12 rounded-lg bg-teal-600/10 text-teal-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="pm-dwg-preview-name" class="text-xs font-bold truncate"></p>
+              <p id="pm-dwg-preview-size" class="text-[11px] text-slate-500"></p>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold shadow-lg hover:opacity-95 transition">
+          <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Upload Drawing &amp; Sync
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD LINE (ADMIN) ==================== -->
+  <div id="add-line-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold">Add New Finishing Line</h3>
+        <button onclick="app.closeModal('add-line-modal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="add-line-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Line Name *</label>
+          <input id="new-line-name" type="text" required placeholder="e.g. CRS 5 / TLL"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-[#0047AB]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Short Description</label>
+          <input id="new-line-desc" type="text" placeholder="e.g. Cold Rolled Slitter Line"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-[#0047AB]" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0047AB] text-white font-bold shadow-lg hover:bg-blue-800 transition">
+          <i class="fa-solid fa-plus mr-2"></i>Create Line
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MANAGE USER ACCESS (OWNER ONLY: 90012527) ==================== -->
+  <div id="access-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[88vh] flex flex-col animate-fade">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-purple-700 dark:text-purple-400">
+            <i class="fa-solid fa-user-shield mr-2"></i>Manage User Access
+          </h3>
+          <p class="text-xs text-slate-500">Owner Only (Emp ID: 90012527) • Add/remove employees &amp; assign roles</p>
+        </div>
+        <button onclick="app.closeModal('access-modal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Add Employee Form -->
+        <form id="add-user-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900">
+          <input id="new-user-id" type="text" required placeholder="Emp ID"
+            class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 text-sm outline-none" />
+          <input id="new-user-name" type="text" required placeholder="Full Name"
+            class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 text-sm outline-none sm:col-span-2" />
+          <select id="new-user-role" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 text-sm outline-none">
+            <option value="ADMIN">ADMIN</option>
+            <option value="VIEWER" selected>VIEWER</option>
+          </select>
+          <button type="submit" class="sm:col-span-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-bold transition">
+            <i class="fa-solid fa-user-plus mr-1.5"></i>Add Employee (Default Password: JSL@&lt;EmpID&gt;)
+          </button>
+        </form>
+
+        <div id="access-users-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FULL-SCREEN LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[95] bg-black/90 flex flex-col items-center justify-center p-4" onclick="app.closeModal('lightbox-modal')">
+    <div class="w-full max-w-5xl flex items-center justify-between text-white mb-3" onclick="event.stopPropagation()">
+      <h4 id="lightbox-title" class="text-sm sm:text-base font-bold truncate pr-4"></h4>
+      <div class="flex items-center gap-2">
+        <a id="lightbox-download" href="#" download class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">
+          <i class="fa-solid fa-download mr-1"></i>Download
+        </a>
+        <button onclick="app.closeModal('lightbox-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <img id="lightbox-img" src="" alt="Full Preview" class="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const OWNER_ID = "90012527";
+    const STORAGE_KEY = "jsl_of_line_details_state_v1";
+    const SESSION_KEY = "jsl_of_line_details_session_v1";
+    const THEME_KEY = "jsl_of_line_details_theme_v1";
+
+    // Default Authorized Users (matches Hydraulic Power Pack Manager)
+    const DEFAULT_USERS = [
+      { id: "90012527", name: "Jaganjyoti Nanda", role: "OWNER", password: "JSL@90012527" },
+      { id: "90011757", name: "Abinash Beura", role: "ADMIN", password: "JSL@90011757" },
+      { id: "90003891", name: "Avinash Dwivedi", role: "ADMIN", password: "JSL@90003891" },
+      { id: "90001780", name: "Saroj kumar Panda", role: "ADMIN", password: "JSL@90001780" },
+      { id: "90013604", name: "Pritish Mohan Pattanayak", role: "ADMIN", password: "JSL@90013604" },
+      { id: "90010542", name: "Shib Shankar Das", role: "VIEWER", password: "JSL@90010542" },
+      { id: "90011756", name: "Durga Prasad Mohapatra", role: "VIEWER", password: "JSL@90011756" },
+      { id: "90014737", name: "Debashish Maji", role: "VIEWER", password: "JSL@90014737" },
+      { id: "90013666", name: "Prajnadipta Pati", role: "VIEWER", password: "JSL@90013666" },
+      { id: "90012636", name: "Aditya Udaya Shukla", role: "VIEWER", password: "JSL@90012636" },
+      { id: "90015824", name: "Soham Koley", role: "VIEWER", password: "JSL@90015824" },
+      { id: "90016392", name: "Saswat Panda", role: "VIEWER", password: "JSL@90016392" }
+    ];
+
+    // 14 Old Finishing Lines (Reordered: HRCTL, HRS, CRS 4 -> PLD MACHINE -> PACKING MACHINES)
+    const DEFAULT_LINES = [
+      { id: "spm", name: "SPM", desc: "Skin Pass Mill", grad: "from-blue-600 to-indigo-700" },
+      { id: "crs1", name: "CRS 1", desc: "Cold Rolled Slitter 1", grad: "from-indigo-600 to-purple-700" },
+      { id: "crctl1", name: "CRCTL 1", desc: "Cold Rolled Cut To Length 1", grad: "from-violet-600 to-fuchsia-700" },
+      { id: "rewinding", name: "REWINDING", desc: "Rewinding Line", grad: "from-cyan-600 to-blue-700" },
+      { id: "crs2", name: "CRS 2", desc: "Cold Rolled Slitter 2", grad: "from-teal-600 to-emerald-700" },
+      { id: "crs5", name: "CRS 5", desc: "Cold Rolled Slitter 5", grad: "from-emerald-600 to-teal-700" },
+      { id: "cgpl", name: "CGPL", desc: "Coil Grinding & Polishing Line", grad: "from-green-600 to-emerald-700" },
+      { id: "crs3", name: "CRS 3", desc: "Cold Rolled Slitter 3", grad: "from-amber-500 to-orange-600" },
+      { id: "crctl2", name: "CRCTL 2", desc: "Cold Rolled Cut To Length 2", grad: "from-orange-500 to-red-600" },
+      { id: "hrctl", name: "HRCTL", desc: "Hot Rolled Cut To Length", grad: "from-red-600 to-rose-800" },
+      { id: "hrs", name: "HRS", desc: "Hot Rolled Slitter", grad: "from-slate-700 to-blue-800" },
+      { id: "crs4", name: "CRS 4", desc: "Cold Rolled Slitter 4", grad: "from-sky-600 to-cyan-700" },
+      { id: "pld_machine", name: "PLD MACHINE", desc: "PLD Machine Line", grad: "from-rose-600 to-pink-700" },
+      { id: "packing_machines", name: "PACKING MACHINES", desc: "Packing Machines & Drawings", grad: "from-teal-600 to-emerald-800", isPacking: true }
+    ];
+
+    // 6 Color-Coded Inner Sections
+    const SECTIONS = [
+      { id: "hmi", num: 1, title: "LINE HMI SNAPS", short: "HMI Snaps", icon: "fa-desktop", grad: "from-blue-500 to-blue-700", lightBg: "bg-blue-50 dark:bg-blue-950/30", border: "border-blue-200 dark:border-blue-800", text: "text-blue-700 dark:text-blue-300", desc: "Operator panels, screens & setpoints" },
+      { id: "scada", num: 2, title: "SCADA SNAPS", short: "SCADA Snaps", icon: "fa-chart-line", grad: "from-indigo-500 to-purple-700", lightBg: "bg-purple-50 dark:bg-purple-950/30", border: "border-purple-200 dark:border-purple-800", text: "text-purple-700 dark:text-purple-300", desc: "Trend graphs, alarms & overview captures" },
+      { id: "drawing", num: 3, title: "LINE DRAWING", short: "Drawings", icon: "fa-compass-drafting", grad: "from-teal-500 to-cyan-700", lightBg: "bg-teal-50 dark:bg-teal-950/30", border: "border-teal-200 dark:border-teal-800", text: "text-teal-700 dark:text-teal-300", desc: "Electrical, hydraulic & layout schematics" },
+      { id: "program", num: 4, title: "IMPORTANT PROGRAMME PAGES", short: "Program Pages", icon: "fa-code", grad: "from-amber-500 to-orange-600", lightBg: "bg-amber-50 dark:bg-amber-950/30", border: "border-amber-200 dark:border-amber-800", text: "text-amber-700 dark:text-amber-300", desc: "PLC logic blocks, drive params & backups" },
+      { id: "password", num: 5, title: "LINE PASSWORDS", short: "Passwords", icon: "fa-key", grad: "from-rose-500 to-red-700", lightBg: "bg-rose-50 dark:bg-rose-950/30", border: "border-rose-200 dark:border-rose-800", text: "text-rose-700 dark:text-rose-300", desc: "Panel, PLC, Drive & SCADA credentials" },
+      { id: "healthy", num: 6, title: "LINE HEALTHYNESS SNAPS", short: "Healthyness", icon: "fa-heart-pulse", grad: "from-emerald-500 to-green-700", lightBg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-800", text: "text-emerald-700 dark:text-emerald-300", desc: "Healthy status photos & baseline checks" }
+    ];
+
+    // Firebase Config (shared project)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBNmYet2EObT52lENrJ4TVtjbjDKimkVVI",
+      authDomain: "jsl-hpp-manager.firebaseapp.com",
+      projectId: "jsl-hpp-manager",
+      storageBucket: "jsl-hpp-manager.firebasestorage.app",
+      messagingSenderId: "164696348012",
+      appId: "1:164696348012:web:4dfb41da504f6a9a314f49"
+    };
+
+    // App State
+    let state = {
+      users: DEFAULT_USERS,
+      lines: DEFAULT_LINES,
+      items: [],
+      passwords: [], // Dedicated Password Notebook entries per line
+      packingMachines: [], // List of packing machines added inside PACKING MACHINES
+      packingDrawings: []  // Drawings/files uploaded inside each packing machine
+    };
+    let currentUser = null;
+    let currentView = "home"; // home | line | section | packing | packing-detail | settings | search
+    let activeLineId = null;
+    let activeSectionId = null;
+    let activePackingMachineId = null;
+    let editingPasswordId = null;
+    let searchQuery = "";
+    let selectedUploadFile = null;
+    let selectedPmDrawingFile = null;
+    let firestoreRef = null;
+    let isApplyingRemote = false;
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (str = "") => String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const formatBytes = (bytes) => {
+      if (!bytes) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return (bytes / Math.pow(k, i)).toFixed(1) + " " + sizes[i];
+    };
+    const isAdmin = () => currentUser && (currentUser.role === "OWNER" || currentUser.role === "ADMIN");
+    const isOwner = () => currentUser && currentUser.id === OWNER_ID;
+
+    function showToast(msg, type = "success") {
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-red-600 text-white",
+        info: "bg-[#0047AB] text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 animate-fade ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
+      $("toast-container").appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function setSyncStatus(isLive) {
+      const dot = $("sync-dot"), txt = $("sync-text"), dotM = $("sync-dot-mobile"), txtM = $("sync-text-mobile");
+      if (isLive) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        txt.textContent = "Live Sync";
+        dotM.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        txtM.textContent = "Live";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        txt.textContent = "Local Mode";
+        dotM.className = "w-2 h-2 rounded-full bg-amber-400";
+        txtM.textContent = "Local";
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.users && Array.isArray(parsed.users)) state.users = parsed.users;
+          if (parsed.lines && Array.isArray(parsed.lines)) {
+            state.lines = DEFAULT_LINES.slice();
+            // Keep any custom user-added lines
+            parsed.lines.forEach(l => {
+              if (!state.lines.some(dl => dl.id === l.id)) state.lines.push(l);
+            });
+          }
+          if (parsed.items && Array.isArray(parsed.items)) state.items = parsed.items;
+          if (parsed.passwords && Array.isArray(parsed.passwords)) state.passwords = parsed.passwords;
+          if (parsed.packingMachines && Array.isArray(parsed.packingMachines)) state.packingMachines = parsed.packingMachines;
+          if (parsed.packingDrawings && Array.isArray(parsed.packingDrawings)) state.packingDrawings = parsed.packingDrawings;
+        }
+      } catch (e) { console.warn("Load state error:", e); }
+    }
+
+    function saveState(pushRemote = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Storage full! Try removing large files or using smaller images.", "error");
+        return;
+      }
+      if (pushRemote && firestoreRef && !isApplyingRemote) {
+        const payloadStr = JSON.stringify(state);
+        if (payloadStr.length > 900000) {
+          showToast("Saved locally (data near 1MB cloud sync limit).", "info");
+          return;
+        }
+        setDoc(firestoreRef, { data: state, updatedAt: Date.now() }, { merge: true })
+          .catch(err => console.warn("Sync write error:", err));
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        const fbApp = initializeApp(firebaseConfig);
+        const auth = getAuth(fbApp);
+        const db = getFirestore(fbApp);
+        firestoreRef = doc(db, "jsl_old_finishing_lines", "app_state");
+        await signInAnonymously(auth);
+        setSyncStatus(true);
+
+        onSnapshot(firestoreRef, (snap) => {
+          if (!snap.exists()) return;
+          const remote = snap.data()?.data;
+          if (!remote) return;
+          isApplyingRemote = true;
+          if (Array.isArray(remote.users)) state.users = remote.users;
+          if (Array.isArray(remote.lines)) state.lines = remote.lines;
+          if (Array.isArray(remote.items)) state.items = remote.items;
+          if (Array.isArray(remote.passwords)) state.passwords = remote.passwords;
+          if (Array.isArray(remote.packingMachines)) state.packingMachines = remote.packingMachines;
+          if (Array.isArray(remote.packingDrawings)) state.packingDrawings = remote.packingDrawings;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          // Refresh current user role/name if updated
+          if (currentUser) {
+            const match = state.users.find(u => u.id === currentUser.id);
+            if (match) currentUser = match;
+            updateHeaderUser();
+          }
+          isApplyingRemote = false;
+          if (currentUser) render();
+        }, (err) => {
+          console.warn("Firestore snapshot error:", err);
+          setSyncStatus(false);
+        });
+      } catch (err) {
+        console.warn("Firebase unavailable, running in Local Mode:", err);
+        setSyncStatus(false);
+      }
+    }
+
+    // Theme
+    function applyTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark") document.documentElement.classList.add("dark");
+      else document.documentElement.classList.remove("dark");
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    function updateHeaderUser() {
+      if (!currentUser) return;
+      $("header-user-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
+      $("header-user-role").textContent = currentUser.role === "OWNER" ? "OWNER" : currentUser.role;
+      $("header-user-role").className = currentUser.role === "VIEWER"
+        ? "text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-slate-200 text-slate-800"
+        : "text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-[#0B2545]";
+    }
+
+    // Image Compression using Canvas
+    function compressImage(file, maxW = 1024, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxW) {
+              height = Math.round((height * maxW) / width);
+              width = maxW;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Public App API (attached to window for inline handlers)
+    window.app = {
+      navigate(view, lineId = null, sectionId = null) {
+        if (view === "line" && lineId === "packing_machines") {
+          currentView = "packing";
+          activeLineId = "packing_machines";
+          activeSectionId = null;
+        } else {
+          currentView = view;
+          activeLineId = lineId;
+          activeSectionId = sectionId;
+        }
+        if (view !== "search") {
+          searchQuery = "";
+          $("global-search-input").value = "";
+          $("clear-search-btn").classList.add("hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+      },
+
+      openPackingMachine(pmId) {
+        activePackingMachineId = pmId;
+        currentView = "packing-detail";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+      },
+
+      closeModal(modalId) {
+        const el = $(modalId);
+        if (el) el.classList.add("hidden");
+      },
+
+      focusSearch() {
+        const inp = $("global-search-input");
+        if (inp) {
+          inp.focus();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      },
+
+      openAddLineModal() {
+        if (!isAdmin()) return showToast("Only Admins can add lines.", "error");
+        $("add-line-form").reset();
+        $("add-line-modal").classList.remove("hidden");
+      },
+
+      openQuickUploadModal(defaultLineId = null, defaultSectionId = null) {
+        if (!isAdmin()) return showToast("Only Admins can upload files.", "error");
+        selectedUploadFile = null;
+        $("upload-form").reset();
+        $("upload-preview-wrap").classList.add("hidden");
+
+        const lineSel = $("upload-line");
+        lineSel.innerHTML = state.lines
+          .filter(l => l.id !== "packing_machines")
+          .map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.name)}</option>`)
+          .join("");
+        if (defaultLineId && defaultLineId !== "packing_machines") {
+          lineSel.value = defaultLineId;
+        } else if (activeLineId && activeLineId !== "packing_machines") {
+          lineSel.value = activeLineId;
+        }
+
+        const secSel = $("upload-section");
+        secSel.innerHTML = SECTIONS
+          .map(s => `<option value="${escapeHtml(s.id)}">${s.num}. ${escapeHtml(s.title)}</option>`)
+          .join("");
+        if (defaultSectionId) {
+          secSel.value = defaultSectionId;
+        } else if (activeSectionId) {
+          secSel.value = activeSectionId;
+        }
+
+        togglePasswordExtraFields();
+        $("upload-modal").classList.remove("hidden");
+      },
+
+      openLightbox(itemId) {
+        const item = state.items.find(x => x.id === itemId);
+        if (!item || !item.file?.dataUrl) return;
+        $("lightbox-title").textContent = item.title;
+        $("lightbox-img").src = item.file.dataUrl;
+        $("lightbox-download").href = item.file.dataUrl;
+        $("lightbox-download").download = item.file.name || "image.jpg";
+        $("lightbox-modal").classList.remove("hidden");
+      },
+
+      openAddPackingMachineModal() {
+        if (!isAdmin()) return showToast("Only Admins can add packing machines.", "error");
+        $("add-packing-machine-form").reset();
+        $("add-packing-machine-modal").classList.remove("hidden");
+      },
+
+      deletePackingMachine(pmId) {
+        if (!isAdmin()) return showToast("Only Admins can delete packing machines.", "error");
+        state.packingMachines = state.packingMachines.filter(m => m.id !== pmId);
+        state.packingDrawings = state.packingDrawings.filter(d => d.machineId !== pmId);
+        saveState();
+        showToast("Packing machine deleted.");
+        currentView = "packing";
+        render();
+      },
+
+      openUploadPmDrawingModal(pmId) {
+        if (!isAdmin()) return showToast("Only Admins can upload drawings.", "error");
+        activePackingMachineId = pmId;
+        selectedPmDrawingFile = null;
+        $("upload-pm-drawing-form").reset();
+        $("pm-dwg-preview-wrap").classList.add("hidden");
+        const pm = state.packingMachines.find(m => m.id === pmId);
+        $("pm-upload-subtitle").textContent = pm ? `Uploading drawing for: ${pm.name}` : "Attach schematic, PDF, or drawing picture";
+        $("upload-pm-drawing-modal").classList.remove("hidden");
+      },
+
+      deletePmDrawing(dwgId) {
+        if (!isAdmin()) return showToast("Only Admins can delete drawings.", "error");
+        state.packingDrawings = state.packingDrawings.filter(d => d.id !== dwgId);
+        saveState();
+        showToast("Drawing deleted.");
+        render();
+      },
+
+      openPmLightbox(dwgId) {
+        const d = state.packingDrawings.find(x => x.id === dwgId);
+        if (!d || !d.file?.dataUrl) return;
+        $("lightbox-title").textContent = d.title;
+        $("lightbox-img").src = d.file.dataUrl;
+        $("lightbox-download").href = d.file.dataUrl;
+        $("lightbox-download").download = d.file.name || "drawing.jpg";
+        $("lightbox-modal").classList.remove("hidden");
+      },
+
+      deleteItem(itemId) {
+        if (!isAdmin()) return showToast("Only Admins can delete items.", "error");
+        state.items = state.items.filter(i => i.id !== itemId);
+        saveState();
+        showToast("Item deleted.");
+        render();
+      },
+
+      editPasswordNote(pwdId) {
+        if (!isAdmin()) return showToast("Only Admins can edit passwords.", "error");
+        const entry = state.passwords.find(p => p.id === pwdId);
+        if (!entry) return;
+        editingPasswordId = pwdId;
+        render();
+        const labelInput = $("nb-label");
+        if (labelInput) labelInput.focus();
+      },
+
+      cancelEditPasswordNote() {
+        editingPasswordId = null;
+        render();
+      },
+
+      deletePasswordNote(pwdId) {
+        if (!isAdmin()) return showToast("Only Admins can delete passwords.", "error");
+        state.passwords = state.passwords.filter(p => p.id !== pwdId);
+        if (editingPasswordId === pwdId) editingPasswordId = null;
+        saveState();
+        showToast("Password entry deleted.");
+        render();
+      },
+
+      toggleSecret(btnId, spanId, secret) {
+        const span = $(spanId), btn = $(btnId);
+        if (span.dataset.shown === "1") {
+          span.textContent = "••••••••";
+          span.dataset.shown = "0";
+          btn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+        } else {
+          span.textContent = secret;
+          span.dataset.shown = "1";
+          btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+        }
+      },
+
+      copyText(text, successMsg = "Copied!") {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg, "info");
+        } catch (err) {
+          showToast("Copy failed.", "error");
+        }
+        document.body.removeChild(ta);
+      },
+
+      openAccessModal() {
+        if (!isOwner()) return showToast("Owner access only (90012527).", "error");
+        renderAccessUsers();
+        $("access-modal").classList.remove("hidden");
+      },
+
+      changeUserRole(empId, newRole) {
+        if (!isOwner() || empId === OWNER_ID) return;
+        const u = state.users.find(x => x.id === empId);
+        if (u) {
+          u.role = newRole;
+          saveState();
+          renderAccessUsers();
+          showToast(`Updated ${u.name} to ${newRole}.`);
+        }
+      },
+
+      removeUser(empId) {
+        if (!isOwner() || empId === OWNER_ID) return;
+        state.users = state.users.filter(x => x.id !== empId);
+        saveState();
+        renderAccessUsers();
+        showToast("Employee removed.");
+      },
+
+      downloadBackup() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `JSL_Old_Finishing_Line_Details_Backup_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("JSON Backup downloaded!");
+      },
+
+      logout() {
+        localStorage.removeItem(SESSION_KEY);
+        currentUser = null;
+        $("app-shell").classList.add("hidden");
+        $("login-screen").classList.remove("hidden");
+        $("login-form").reset();
+      }
+    };
+
+    function togglePasswordExtraFields() {
+      const isPwd = $("upload-section").value === "password";
+      $("password-extra-fields").classList.toggle("hidden", !isPwd);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function render() {
+      // Update bottom nav active state
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const target = btn.dataset.nav;
+        const active = (target === "home" && (currentView === "home" || currentView === "line" || currentView === "section")) || target === currentView;
+        btn.className = active
+          ? "nav-btn flex flex-col items-center justify-center gap-1 text-xs font-bold text-[#0047AB] dark:text-amber-400"
+          : "nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0047AB]";
+      });
+
+      const container = $("main-content");
+      if (searchQuery.trim().length > 0) {
+        container.innerHTML = renderSearchResults();
+      } else if (currentView === "home") {
+        container.innerHTML = renderHome();
+      } else if (currentView === "line") {
+        container.innerHTML = renderLineView();
+      } else if (currentView === "section") {
+        container.innerHTML = renderSectionView();
+        if (activeSectionId === "password") bindNotebookForm();
+      } else if (currentView === "packing") {
+        container.innerHTML = renderPackingMachinesPage();
+      } else if (currentView === "packing-detail") {
+        container.innerHTML = renderPackingMachineDetailPage();
+      } else if (currentView === "settings") {
+        container.innerHTML = renderSettings();
+        bindSettingsForms();
+      }
+    }
+
+    function renderSearchResults() {
+      const q = searchQuery.trim().toLowerCase();
+      const matchedLines = state.lines.filter(l => (l.name + " " + l.desc).toLowerCase().includes(q));
+      const matchedItems = state.items.filter(i => (i.title + " " + (i.desc || "") + " " + (i.file?.name || "")).toLowerCase().includes(q));
+      const matchedPwds = state.passwords.filter(p => (p.label + " " + (p.username || "") + " " + (p.notes || "")).toLowerCase().includes(q));
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <div class="flex items-center justify-between">
+            <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">Search: "${escapeHtml(searchQuery)}"</h1>
+            <button onclick="document.getElementById('clear-search-btn').click()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Clear</button>
+          </div>
+
+          ${matchedLines.length ? `
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold uppercase text-slate-500">Lines (${matchedLines.length})</h2>
+              <div class="flex flex-wrap gap-2">
+                ${matchedLines.map(l => `
+                  <button onclick="app.navigate('line', '${l.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r ${l.grad} text-white text-xs font-bold shadow">${escapeHtml(l.name)}</button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${matchedItems.length ? `
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold uppercase text-slate-500">Files &amp; Snaps (${matchedItems.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${matchedItems.map(i => {
+                  const l = state.lines.find(x => x.id === i.lineId);
+                  const s = SECTIONS.find(x => x.id === i.sectionId);
+                  return `
+                    <div onclick="app.navigate('section', '${i.lineId}', '${i.sectionId}')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500">
+                      <p class="text-[10px] font-bold uppercase text-teal-600">${escapeHtml(l?.name || '')} • ${escapeHtml(s?.short || '')}</p>
+                      <h3 class="text-sm font-extrabold mt-0.5">${escapeHtml(i.title)}</h3>
+                      ${i.desc ? `<p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(i.desc)}</p>` : ''}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${matchedPwds.length ? `
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold uppercase text-slate-500">Password Notebook (${matchedPwds.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${matchedPwds.map(p => {
+                  const l = state.lines.find(x => x.id === p.lineId);
+                  return `
+                    <div onclick="app.navigate('section', '${p.lineId}', 'password')" class="cursor-pointer p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+                      <p class="text-[10px] font-bold uppercase text-rose-600">${escapeHtml(l?.name || '')} • Password Notebook</p>
+                      <h3 class="text-sm font-extrabold mt-0.5">${escapeHtml(p.label)}</h3>
+                      ${p.username ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">User: ${escapeHtml(p.username)}</p>` : ''}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${(!matchedLines.length && !matchedItems.length && !matchedPwds.length) ? `
+            <div class="p-10 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 text-sm">
+              No matching lines, files, snaps, or passwords found.
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const totalItems = state.items.length;
+      const totalImgs = state.items.filter(i => i.file?.isImage).length;
+      const totalPwds = state.passwords.length + state.items.filter(i => i.sectionId === "password").length;
+      return `
+        <div class="space-y-6 animate-fade">
+          <!-- Welcome Banner -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#0047AB] dark:text-amber-400 mb-1">Jindal Stainless — Old Finishing</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Welcome, ${escapeHtml(currentUser.name)}</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                Emp ID: <span class="font-bold text-slate-700 dark:text-slate-200">${escapeHtml(currentUser.id)}</span> •
+                ${currentUser.role === 'OWNER' ? 'Owner Full Admin Access' : currentUser.role === 'ADMIN' ? 'Admin Edit Access' : 'Viewer Read-Only Access'}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${isAdmin() ? `
+                <button onclick="app.openQuickUploadModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95 transition">
+                  <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload
+                </button>
+                <button onclick="app.openAddLineModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                  <i class="fa-solid fa-plus mr-1.5"></i>Add Line
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-[#0047AB] dark:text-blue-400">${state.lines.length}</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Finishing Lines</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${totalItems}</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Total Files &amp; Notes</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-500">${totalImgs}</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Uploaded Snaps</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400">${totalPwds}</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Saved Passwords</p>
+            </div>
+          </div>
+
+          <!-- Lines Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-industry text-teal-600 dark:text-emerald-400"></i>
+                OLD FINISHING LINES
+              </h2>
+              <span class="text-xs font-semibold text-slate-500">Tap a line to open details</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              ${state.lines.map((line, idx) => {
+                const count = line.id === "packing_machines"
+                  ? state.packingMachines.length
+                  : state.items.filter(i => i.lineId === line.id).length;
+                const badgeLabel = line.id === "packing_machines"
+                  ? `${count} Machine${count === 1 ? '' : 's'}`
+                  : `${count} Item${count === 1 ? '' : 's'}`;
+                return `
+                  <div onclick="app.navigate('line', '${line.id}')"
+                    class="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+                    <div class="h-24 bg-gradient-to-br ${line.grad} p-4 flex flex-col justify-between text-white relative">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">#${idx + 1}</span>
+                        <span class="text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">${badgeLabel}</span>
+                      </div>
+                      <h3 class="text-xl font-extrabold tracking-tight leading-none">${escapeHtml(line.name)}</h3>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                      <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate pr-2">${escapeHtml(line.desc)}</p>
+                      <span class="text-xs font-bold text-teal-700 dark:text-emerald-400 group-hover:translate-x-1 transition-transform shrink-0">
+                        Open <i class="fa-solid fa-arrow-right ml-0.5"></i>
+                      </span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLineView() {
+      const line = state.lines.find(l => l.id === activeLineId);
+      if (!line) return renderHome();
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="app.navigate('home')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:bg-slate-50 flex items-center justify-center">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Line Details</p>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${escapeHtml(line.name)}</h1>
+              </div>
+            </div>
+            ${isAdmin() ? `
+              <button onclick="app.openQuickUploadModal('${line.id}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] text-white text-xs sm:text-sm font-bold shadow-md">
+                <i class="fa-solid fa-plus mr-1.5"></i>Upload to ${escapeHtml(line.name)}
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- 6 Vibrant Color-Coded Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${SECTIONS.map(sec => {
+              const itemsCount = state.items.filter(i => i.lineId === line.id && i.sectionId === sec.id).length
+                + (sec.id === "password" ? state.passwords.filter(p => p.lineId === line.id).length : 0);
+              return `
+                <div onclick="app.navigate('section', '${line.id}', '${sec.id}')"
+                  class="group cursor-pointer rounded-3xl bg-gradient-to-br ${sec.grad} text-white p-5 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between min-h-[168px]">
+                  <div class="flex items-start justify-between">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner">
+                      <i class="fa-solid ${sec.icon}"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">${itemsCount} Saved</span>
+                  </div>
+                  <div class="mt-4">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-white/80">Point ${sec.num} of 6</p>
+                    <h3 class="text-lg font-extrabold tracking-tight leading-snug mt-0.5">${escapeHtml(sec.title)}</h3>
+                    <p class="text-xs text-white/85 mt-1">${escapeHtml(sec.desc)}</p>
+                  </div>
+                  <div class="mt-3 flex items-center justify-end text-xs font-bold text-white/95 group-hover:translate-x-1 transition-transform">
+                    Open Repository <i class="fa-solid fa-chevron-right ml-1.5"></i>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSectionView() {
+      const line = state.lines.find(l => l.id === activeLineId);
+      const sec = SECTIONS.find(s => s.id === activeSectionId);
+      if (!line || !sec) return renderHome();
+
+      const list = state.items.filter(i => i.lineId === line.id && i.sectionId === sec.id).sort((a,b) => b.createdAt - a.createdAt);
+      const pwdList = sec.id === "password"
+        ? state.passwords.filter(p => p.lineId === line.id).sort((a,b) => b.createdAt - a.createdAt)
+        : [];
+      const editingEntry = editingPasswordId ? state.passwords.find(p => p.id === editingPasswordId) : null;
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <!-- Header Card -->
+          <div class="rounded-3xl bg-gradient-to-br ${sec.grad} text-white p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <button onclick="app.navigate('line', '${line.id}')" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-white/80">${escapeHtml(line.name)} • Point ${sec.num} of 6</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">${escapeHtml(sec.title)}</h1>
+              </div>
+            </div>
+            ${isAdmin() ? `
+              <button onclick="app.openQuickUploadModal('${line.id}', '${sec.id}')" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-md hover:bg-slate-100 transition shrink-0">
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>${sec.id === 'password' ? 'Upload Snap / File' : 'Add / Upload'}
+              </button>
+            ` : ''}
+          </div>
+
+          ${sec.id === "password" ? `
+            <!-- ==================== PASSWORD NOTEBOOK PAGE ==================== -->
+            <div class="bg-[#fffdf7] dark:bg-slate-900 rounded-3xl border-2 border-rose-200 dark:border-rose-900 shadow-md overflow-hidden">
+              <!-- Notebook Spiral/Header Bar -->
+              <div class="bg-gradient-to-r from-rose-600 to-red-700 text-white px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-book text-lg"></i>
+                  <div>
+                    <h2 class="text-sm sm:text-base font-extrabold leading-none">${escapeHtml(line.name)} — Password Notebook</h2>
+                    <p class="text-[11px] text-rose-100 mt-0.5">Type &amp; save PLC, HMI, SCADA, or Drive passwords directly</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">${pwdList.length} Saved</span>
+              </div>
+
+              <div class="p-4 sm:p-6 space-y-5">
+                ${isAdmin() ? `
+                  <form id="notebook-pwd-form" class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <p class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                        <i class="fa-solid ${editingEntry ? 'fa-pen' : 'fa-plus-circle'} mr-1.5"></i>
+                        ${editingEntry ? 'Edit Notebook Entry' : 'Write New Password Entry'}
+                      </p>
+                      ${editingEntry ? `
+                        <button type="button" onclick="app.cancelEditPasswordNote()" class="text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white">
+                          Cancel Edit
+                        </button>
+                      ` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label class="block text-[11px] font-bold uppercase text-rose-800 dark:text-rose-200 mb-1">Label / System / Machine *</label>
+                        <input id="nb-label" type="text" required value="${escapeHtml(editingEntry?.label || '')}" placeholder="e.g. PLC, HMI, SCADA, Drive"
+                          class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm outline-none focus:ring-2 focus:ring-rose-500" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-bold uppercase text-rose-800 dark:text-rose-200 mb-1">Username / ID (Optional)</label>
+                        <input id="nb-user" type="text" value="${escapeHtml(editingEntry?.username || '')}" placeholder="e.g. Admin / Engineer"
+                          class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm outline-none focus:ring-2 focus:ring-rose-500" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-bold uppercase text-rose-800 dark:text-rose-200 mb-1">Password / PIN *</label>
+                        <input id="nb-pass" type="text" required value="${escapeHtml(editingEntry?.password || '')}" placeholder="Enter password or PIN"
+                          class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm font-mono outline-none focus:ring-2 focus:ring-rose-500" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold uppercase text-rose-800 dark:text-rose-200 mb-1">Notes / Remarks</label>
+                      <textarea id="nb-notes" rows="2" placeholder="Panel number, level, or special instructions..."
+                        class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm outline-none focus:ring-2 focus:ring-rose-500">${escapeHtml(editingEntry?.notes || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end">
+                      <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-700 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i>${editingEntry ? 'Update Password Note' : 'Save to Notebook'}
+                      </button>
+                    </div>
+                  </form>
+                ` : `
+                  <div class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <i class="fa-solid fa-eye mr-1.5"></i>Viewer Mode: You can view and copy saved passwords. Admins can add or edit entries.
+                  </div>
+                `}
+
+                <!-- Lined Notebook Entries List -->
+                ${pwdList.length === 0 ? `
+                  <div class="py-8 text-center text-slate-400 text-xs sm:text-sm border border-dashed border-rose-200 dark:border-rose-900 rounded-2xl">
+                    <i class="fa-solid fa-book-open text-2xl mb-2 text-rose-300"></i>
+                    <p>No typed passwords in this notebook yet.</p>
+                  </div>
+                ` : `
+                  <div class="divide-y divide-rose-100 dark:divide-rose-900/50 border border-rose-200 dark:border-rose-900 rounded-2xl overflow-hidden bg-white dark:bg-slate-950/40">
+                    ${pwdList.map(p => {
+                      const sId = `nb-sec-${p.id}`;
+                      const bId = `nb-btn-${p.id}`;
+                      const dStr = new Date(p.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+                      return `
+                        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-rose-50/40 dark:hover:bg-rose-950/15 transition">
+                          <div class="space-y-1 min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-200 text-xs font-extrabold">${escapeHtml(p.label)}</span>
+                              <span class="text-[10px] text-slate-400">Saved ${dStr} by ${escapeHtml(p.updatedBy || 'Admin')}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm pt-1">
+                              ${p.username ? `
+                                <div class="flex items-center gap-1.5">
+                                  <span class="text-slate-500 font-semibold">User:</span>
+                                  <span class="font-mono font-bold text-slate-900 dark:text-white">${escapeHtml(p.username)}</span>
+                                  <button onclick="app.copyText('${escapeHtml(p.username)}', 'Username copied!')" class="text-rose-600 hover:text-rose-800" title="Copy Username">
+                                    <i class="fa-solid fa-copy text-xs"></i>
+                                  </button>
+                                </div>
+                              ` : ''}
+                              <div class="flex items-center gap-1.5">
+                                <span class="text-slate-500 font-semibold">Pass:</span>
+                                <span id="${sId}" data-shown="0" class="font-mono font-extrabold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 px-2 py-0.5 rounded">••••••••</span>
+                                <button id="${bId}" onclick="app.toggleSecret('${bId}', '${sId}', '${escapeHtml(p.password)}')" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-100 flex items-center justify-center" title="Show/Hide">
+                                  <i class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                                <button onclick="app.copyText('${escapeHtml(p.password)}', 'Password copied!')" class="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200 hover:bg-rose-200 flex items-center justify-center" title="Copy Password">
+                                  <i class="fa-solid fa-copy text-xs"></i>
+                                </button>
+                              </div>
+                            </div>
+                            ${p.notes ? `<p class="text-xs text-slate-600 dark:text-slate-400 italic pt-0.5"><i class="fa-regular fa-note-sticky mr-1"></i>${escapeHtml(p.notes)}</p>` : ''}
+                          </div>
+                          ${isAdmin() ? `
+                            <div class="flex items-center gap-2 shrink-0">
+                              <button onclick="app.editPasswordNote('${p.id}')" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-200 text-xs font-bold">
+                                <i class="fa-solid fa-pen mr-1"></i>Edit
+                              </button>
+                              <button onclick="app.deletePasswordNote('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 hover:bg-red-200 text-xs font-bold">
+                                <i class="fa-solid fa-trash mr-1"></i>Delete
+                              </button>
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <h3 class="text-sm font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-paperclip text-rose-600"></i>
+                Attached Password Snaps &amp; Files
+              </h3>
+            </div>
+          ` : ''}
+
+          ${list.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+              <div class="w-16 h-16 mx-auto rounded-2xl ${sec.lightBg} ${sec.text} flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid ${sec.icon}"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No files or snaps uploaded yet</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                ${isAdmin() ? 'Tap "Add / Upload" above to add pictures, PDFs, notes, or credentials.' : 'Admins can upload files and pictures here.'}
+              </p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${list.map(item => {
+                const isImg = Boolean(item.file?.isImage);
+                const dateStr = new Date(item.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+                const sId = `sec-cred-${item.id}`;
+                const bId = `btn-cred-${item.id}`;
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+                    ${isImg ? `
+                      <div onclick="app.openLightbox('${item.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
+                        <img src="${item.file.dataUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    ` : item.file ? `
+                      <div class="h-32 ${sec.lightBg} flex items-center justify-center ${sec.text} text-4xl">
+                        <i class="fa-solid fa-file-lines"></i>
+                      </div>
+                    ` : ''}
+                    <div class="p-4 flex-1 flex flex-col gap-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.title)}</h3>
+                        ${isAdmin() ? `
+                          <button onclick="app.deleteItem('${item.id}')" class="text-slate-400 hover:text-red-500 p-1" title="Delete">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                      ${item.desc ? `<p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(item.desc)}</p>` : ''}
+                      ${item.cred && (item.cred.user || item.cred.pass) ? `
+                        <div class="mt-1 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs space-y-1">
+                          ${item.cred.system ? `<div class="font-bold text-rose-700 dark:text-rose-300">${escapeHtml(item.cred.system)}</div>` : ''}
+                          ${item.cred.user ? `<div>User: <span class="font-mono font-bold">${escapeHtml(item.cred.user)}</span></div>` : ''}
+                          ${item.cred.pass ? `
+                            <div class="flex items-center gap-1.5">
+                              <span>Pass:</span>
+                              <span id="${sId}" data-shown="0" class="font-mono font-bold">••••••••</span>
+                              <button id="${bId}" onclick="app.toggleSecret('${bId}', '${sId}', '${escapeHtml(item.cred.pass)}')" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-eye"></i></button>
+                              <button onclick="app.copyText('${escapeHtml(item.cred.pass)}', 'Password copied!')" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-copy"></i></button>
+                            </div>
+                          ` : ''}
+                        </div>
+                      ` : ''}
+                      <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <p class="text-[10px] text-slate-400">By ${escapeHtml(item.uploadedBy || 'Admin')} • ${dateStr}</p>
+                        ${item.file?.dataUrl ? `
+                          <a href="${item.file.dataUrl}" download="${escapeHtml(item.file.name || 'file')}" class="px-3 py-1.5 rounded-xl bg-[#0047AB] hover:bg-blue-800 text-white text-[11px] font-bold">
+                            <i class="fa-solid fa-download mr-1"></i>Download
+                          </a>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPackingMachinesPage() {
+      const machines = state.packingMachines;
+      return `
+        <div class="space-y-5 animate-fade">
+          <div class="rounded-3xl bg-gradient-to-br from-teal-600 to-emerald-800 text-white p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <button onclick="app.navigate('home')" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Old Finishing</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">PACKING MACHINES</h1>
+              </div>
+            </div>
+            ${isAdmin() ? `
+              <button onclick="app.openAddPackingMachineModal()" class="px-4 py-2.5 rounded-xl bg-white text-teal-800 text-xs sm:text-sm font-extrabold shadow-md hover:bg-slate-100 transition shrink-0">
+                <i class="fa-solid fa-plus mr-1.5"></i>Add Packing Machine
+              </button>
+            ` : ''}
+          </div>
+
+          ${machines.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-teal-300 dark:border-teal-800 p-12 text-center">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-boxes-packing"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No packing machines added yet</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                ${isAdmin() ? 'Tap "Add Packing Machine" above to add machines and upload their drawings.' : 'Admins can add packing machines and drawings here.'}
+              </p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${machines.map(pm => {
+                const dwgCount = state.packingDrawings.filter(d => d.machineId === pm.id).length;
+                return `
+                  <div onclick="app.openPackingMachine('${pm.id}')"
+                    class="group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all p-5 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between">
+                      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-boxes-packing"></i>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 text-xs font-extrabold">${dwgCount} Drawing${dwgCount === 1 ? '' : 's'}</span>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(pm.name)}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(pm.desc || 'Packing Machine')}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                      <span class="text-xs font-bold text-teal-700 dark:text-emerald-400">Open Drawings <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                      ${isAdmin() ? `
+                        <button onclick="event.stopPropagation(); app.deletePackingMachine('${pm.id}')" class="text-slate-400 hover:text-red-500 p-1" title="Delete Machine">
+                          <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPackingMachineDetailPage() {
+      const pm = state.packingMachines.find(m => m.id === activePackingMachineId);
+      if (!pm) return renderPackingMachinesPage();
+      const drawings = state.packingDrawings.filter(d => d.machineId === pm.id).sort((a,b) => b.createdAt - a.createdAt);
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <div class="rounded-3xl bg-gradient-to-br from-teal-600 to-cyan-800 text-white p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <button onclick="app.navigate('packing')" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-teal-100">Packing Machines • Drawings</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">${escapeHtml(pm.name)}</h1>
+              </div>
+            </div>
+            ${isAdmin() ? `
+              <button onclick="app.openUploadPmDrawingModal('${pm.id}')" class="px-4 py-2.5 rounded-xl bg-white text-teal-800 text-xs sm:text-sm font-extrabold shadow-md hover:bg-slate-100 transition shrink-0">
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Drawing
+              </button>
+            ` : ''}
+          </div>
+
+          ${drawings.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/30 text-teal-600 flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No drawings uploaded for ${escapeHtml(pm.name)}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                ${isAdmin() ? 'Tap "Upload Drawing" above to attach PDFs, schematics, or pictures.' : 'Admins can upload machine drawings here.'}
+              </p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${drawings.map(d => {
+                const isImg = Boolean(d.file?.isImage);
+                const dateStr = new Date(d.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+                    ${isImg ? `
+                      <div onclick="app.openPmLightbox('${d.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
+                        <img src="${d.file.dataUrl}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    ` : `
+                      <div class="h-32 bg-teal-50 dark:bg-teal-950/30 flex items-center justify-center text-teal-600 text-4xl">
+                        <i class="fa-solid fa-file-pdf"></i>
+                      </div>
+                    `}
+                    <div class="p-4 flex-1 flex flex-col gap-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(d.title)}</h3>
+                        ${isAdmin() ? `
+                          <button onclick="app.deletePmDrawing('${d.id}')" class="text-slate-400 hover:text-red-500 p-1" title="Delete Drawing">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                      ${d.desc ? `<p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(d.desc)}</p>` : ''}
+                      <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <p class="text-[10px] text-slate-400">By ${escapeHtml(d.uploadedBy || 'Admin')} • ${dateStr}</p>
+                        ${d.file?.dataUrl ? `
+                          <a href="${d.file.dataUrl}" download="${escapeHtml(d.file.name || 'drawing')}" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
+                            <i class="fa-solid fa-download mr-1"></i>Download
+                          </a>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-5 animate-fade">
+          <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">Settings &amp; Profile</h1>
+
+          <!-- Profile Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-extrabold">${escapeHtml(currentUser.name)}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Employee ID: <strong class="text-slate-800 dark:text-slate-200">${escapeHtml(currentUser.id)}</strong> • Role: <strong class="text-[#0047AB] dark:text-amber-400">${escapeHtml(currentUser.role)}</strong></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleTheme()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold">
+                <i class="fa-solid fa-circle-half-stroke mr-1.5"></i>Dark Mode
+              </button>
+              <button onclick="app.logout()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+                <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Owner Only: Manage User Access -->
+          ${isOwner() ? `
+            <div class="bg-purple-50 dark:bg-purple-950/30 rounded-3xl p-5 border border-purple-200 dark:border-purple-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-purple-700 dark:text-purple-300">Owner Only • Emp ID ${OWNER_ID}</p>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">Manage User Access</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400">${state.users.length} authorized employees configured</p>
+              </div>
+              <button onclick="app.openAccessModal()" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shadow">
+                Open Access Control <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Change / Reset Password -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="text-base font-extrabold mb-3">Change / Reset Password</h3>
+            <form id="change-pwd-form" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Current Password</label>
+                  <input id="chg-cur-pwd" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">New Password (Min 4 chars)</label>
+                  <input id="chg-new-pwd" type="password" minlength="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0047AB] hover:bg-blue-800 text-white text-xs font-bold">
+                Update Password Permanently
+              </button>
+            </form>
+          </div>
+
+          <!-- JSON Backup & Restore -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="text-base font-extrabold mb-3">Backup &amp; Restore (JSON)</h3>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="app.downloadBackup()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                <i class="fa-solid fa-download mr-1.5"></i>Download JSON Backup
+              </button>
+              ${isAdmin() ? `
+                <label class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+                  <i class="fa-solid fa-upload mr-1.5"></i>Restore JSON Backup
+                  <input id="restore-json-input" type="file" accept=".json" class="hidden" />
+                </label>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccessUsers() {
+      const list = $("access-users-list");
+      if (!list) return;
+      list.innerHTML = state.users.map(u => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div>
+            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(u.name)} ${u.id === OWNER_ID ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-purple-600 text-white">OWNER</span>' : ''}</p>
+            <p class="text-xs text-slate-500 font-mono">Emp ID: ${escapeHtml(u.id)}</p>
+          </div>
+          ${u.id === OWNER_ID ? `
+            <span class="text-xs font-bold text-purple-600 dark:text-purple-400">Protected</span>
+          ` : `
+            <div class="flex items-center gap-2">
+              <select onchange="app.changeUserRole('${escapeHtml(u.id)}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold outline-none">
+                <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>ADMIN</option>
+                <option value="VIEWER" ${u.role === 'VIEWER' ? 'selected' : ''}>VIEWER</option>
+              </select>
+              <button onclick="app.removeUser('${escapeHtml(u.id)}')" class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-600 hover:bg-red-200 flex items-center justify-center" title="Remove">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          `}
+        </div>
+      `).join("");
+    }
+
+    function bindNotebookForm() {
+      const form = $("notebook-pwd-form");
+      if (!form) return;
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const label = $("nb-label").value.trim();
+        const username = $("nb-user").value.trim();
+        const password = $("nb-pass").value.trim();
+        const notes = $("nb-notes").value.trim();
+
+        if (editingPasswordId) {
+          const entry = state.passwords.find(p => p.id === editingPasswordId);
+          if (entry) {
+            entry.label = label;
+            entry.username = username;
+            entry.password = password;
+            entry.notes = notes;
+            entry.updatedBy = `${currentUser.name} (${currentUser.id})`;
+            entry.createdAt = Date.now();
+          }
+          editingPasswordId = null;
+          showToast("Password note updated & synced!");
+        } else {
+          state.passwords.unshift({
+            id: "pwd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            lineId: activeLineId,
+            label,
+            username,
+            password,
+            notes,
+            updatedBy: `${currentUser.name} (${currentUser.id})`,
+            createdAt: Date.now()
+          });
+          showToast("Password saved to notebook & synced!");
+        }
+        saveState();
+        render();
+      };
+    }
+
+    function bindSettingsForms() {
+      const chgForm = $("change-pwd-form");
+      if (chgForm) {
+        chgForm.onsubmit = (e) => {
+          e.preventDefault();
+          const cur = $("chg-cur-pwd").value;
+          const nw = $("chg-new-pwd").value;
+          const user = state.users.find(u => u.id === currentUser.id);
+          if (!user || user.password !== cur) return showToast("Current password is incorrect.", "error");
+          user.password = nw;
+          currentUser.password = nw;
+          saveState();
+          chgForm.reset();
+          showToast("Password updated permanently!");
+        };
+      }
+      const restoreInput = $("restore-json-input");
+      if (restoreInput) {
+        restoreInput.onchange = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (Array.isArray(parsed.lines)) state.lines = parsed.lines;
+              if (Array.isArray(parsed.items)) state.items = parsed.items;
+              if (Array.isArray(parsed.users)) state.users = parsed.users;
+              if (Array.isArray(parsed.passwords)) state.passwords = parsed.passwords;
+              saveState();
+              showToast("Backup restored successfully!");
+              render();
+            } catch {
+              showToast("Invalid JSON backup file.", "error");
+            }
+          };
+          reader.readAsText(file);
+        };
+      }
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    $("theme-toggle-btn").onclick = toggleTheme;
+    window.toggleTheme = toggleTheme;
+
+    $("toggle-login-pwd").onclick = () => {
+      const inp = $("login-password");
+      const isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      $("toggle-login-pwd").innerHTML = `<i class="fa-solid ${isPwd ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+    };
+
+    $("login-form").onsubmit = (e) => {
+      e.preventDefault();
+      const id = $("login-emp-id").value.trim();
+      const pwd = $("login-password").value;
+      const user = state.users.find(u => u.id === id && u.password === pwd);
+      if (!user) {
+        $("login-error").textContent = "Invalid Employee ID or Password. Default format is JSL@<EmpID>.";
+        $("login-error").classList.remove("hidden");
+        return;
+      }
+      $("login-error").classList.add("hidden");
+      currentUser = user;
+      localStorage.setItem(SESSION_KEY, user.id);
+      updateHeaderUser();
+      $("login-screen").classList.add("hidden");
+      $("app-shell").classList.remove("hidden");
+      currentView = "home";
+      render();
+      showToast(`Welcome, ${user.name}!`);
+    };
+
+    $("global-search-input").oninput = (e) => {
+      searchQuery = e.target.value;
+      $("clear-search-btn").classList.toggle("hidden", !searchQuery);
+      render();
+    };
+    $("clear-search-btn").onclick = () => {
+      searchQuery = "";
+      $("global-search-input").value = "";
+      $("clear-search-btn").classList.add("hidden");
+      render();
+    };
+
+    $("upload-section").onchange = togglePasswordExtraFields;
+
+    $("upload-file-input").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const isImage = file.type.startsWith("image/");
+      let dataUrl;
+      if (isImage) {
+        dataUrl = await compressImage(file, 1024, 0.72);
+      } else {
+        dataUrl = await new Promise((res) => {
+          const r = new FileReader();
+          r.onload = (ev) => res(ev.target.result);
+          r.readAsDataURL(file);
+        });
+      }
+      selectedUploadFile = { name: file.name, type: file.type, size: file.size, dataUrl, isImage };
+      $("upload-preview-wrap").classList.remove("hidden");
+      $("upload-preview-name").textContent = file.name;
+      $("upload-preview-size").textContent = formatBytes(file.size) + (isImage ? " (compressed)" : "");
+      if (isImage) {
+        $("upload-preview-img").src = dataUrl;
+        $("upload-preview-img").classList.remove("hidden");
+        $("upload-preview-icon").classList.add("hidden");
+      } else {
+        $("upload-preview-img").classList.add("hidden");
+        $("upload-preview-icon").classList.remove("hidden");
+      }
+    };
+
+    $("upload-form").onsubmit = (e) => {
+      e.preventDefault();
+      const lineId = $("upload-line").value;
+      const sectionId = $("upload-section").value;
+      const title = $("upload-title").value.trim();
+      const desc = $("upload-desc").value.trim();
+
+      const newItem = {
+        id: "itm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        lineId,
+        sectionId,
+        title,
+        desc,
+        cred: sectionId === "password" ? {
+          system: $("upload-sys-name").value.trim(),
+          user: $("upload-sys-user").value.trim(),
+          pass: $("upload-sys-pass").value.trim()
+        } : null,
+        file: selectedUploadFile || null,
+        uploadedBy: `${currentUser.name} (${currentUser.id})`,
+        createdAt: Date.now()
+      };
+
+      state.items.unshift(newItem);
+      saveState();
+      app.closeModal("upload-modal");
+      showToast("Saved & synced successfully!");
+      currentView = "section";
+      activeLineId = lineId;
+      activeSectionId = sectionId;
+      render();
+    };
+
+    $("add-line-form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("new-line-name").value.trim();
+      const desc = $("new-line-desc").value.trim() || "Old Finishing Line";
+      const grads = ["from-blue-600 to-indigo-700", "from-emerald-600 to-teal-700", "from-amber-500 to-orange-600", "from-purple-600 to-pink-700"];
+      state.lines.push({
+        id: "line_" + Date.now(),
+        name,
+        desc,
+        grad: grads[state.lines.length % grads.length]
+      });
+      saveState();
+      app.closeModal("add-line-modal");
+      showToast(`Line "${name}" added!`);
+      render();
+    };
+
+    $("add-user-form").onsubmit = (e) => {
+      e.preventDefault();
+      const id = $("new-user-id").value.trim();
+      const name = $("new-user-name").value.trim();
+      const role = $("new-user-role").value;
+      if (state.users.some(u => u.id === id)) return showToast("Employee ID already exists.", "error");
+      state.users.push({ id, name, role, password: `JSL@${id}` });
+      saveState();
+      $("add-user-form").reset();
+      renderAccessUsers();
+      showToast(`Added ${name} (${id})`);
+    };
+
+    $("add-packing-machine-form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("new-pm-name").value.trim();
+      const desc = $("new-pm-desc").value.trim() || "Packing Machine";
+      state.packingMachines.push({
+        id: "pm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        desc,
+        createdAt: Date.now()
+      });
+      saveState();
+      app.closeModal("add-packing-machine-modal");
+      showToast(`Packing machine "${name}" added!`);
+      render();
+    };
+
+    $("pm-dwg-file-input").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const isImage = file.type.startsWith("image/");
+      let dataUrl;
+      if (isImage) {
+        dataUrl = await compressImage(file, 1024, 0.72);
+      } else {
+        dataUrl = await new Promise((res) => {
+          const r = new FileReader();
+          r.onload = (ev) => res(ev.target.result);
+          r.readAsDataURL(file);
+        });
+      }
+      selectedPmDrawingFile = { name: file.name, type: file.type, size: file.size, dataUrl, isImage };
+      $("pm-dwg-preview-wrap").classList.remove("hidden");
+      $("pm-dwg-preview-name").textContent = file.name;
+      $("pm-dwg-preview-size").textContent = formatBytes(file.size) + (isImage ? " (compressed)" : "");
+      if (isImage) {
+        $("pm-dwg-preview-img").src = dataUrl;
+        $("pm-dwg-preview-img").classList.remove("hidden");
+        $("pm-dwg-preview-icon").classList.add("hidden");
+      } else {
+        $("pm-dwg-preview-img").classList.add("hidden");
+        $("pm-dwg-preview-icon").classList.remove("hidden");
+      }
+    };
+
+    $("upload-pm-drawing-form").onsubmit = (e) => {
+      e.preventDefault();
+      if (!selectedPmDrawingFile) return showToast("Please select a drawing file or image.", "error");
+      const title = $("pm-dwg-title").value.trim();
+      const desc = $("pm-dwg-desc").value.trim();
+      state.packingDrawings.unshift({
+        id: "pmd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        machineId: activePackingMachineId,
+        title,
+        desc,
+        file: selectedPmDrawingFile,
+        uploadedBy: `${currentUser.name} (${currentUser.id})`,
+        createdAt: Date.now()
+      });
+      saveState();
+      app.closeModal("upload-pm-drawing-modal");
+      showToast("Drawing uploaded & synced!");
+      render();
+    };
+    // ==================== INITIALIZATION ====================
+    function init() {
+      applyTheme();
+      loadLocalState();
+      initFirebase();
+
+      // 2-Second Welcome / Splash Screen Transition
+      setTimeout(() => {
+        const splash = $("splash-screen");
+        splash.style.opacity = "0";
+        setTimeout(() => splash.remove(), 500);
+
+        const savedId = localStorage.getItem(SESSION_KEY);
+        const found = savedId ? state.users.find(u => u.id === savedId) : null;
+        if (found) {
+          currentUser = found;
+          updateHeaderUser();
+          $("app-shell").classList.remove("hidden");
+          render();
+        } else {
+          $("login-screen").classList.remove("hidden");
+        }
+      }, 2000);
+    }
+
+    init();
+  </script>
+</body>
+</html>
