@@ -235,7 +235,7 @@
       <div class="sticky top-0 bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between z-10">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900 dark:text-white" id="upload-modal-title">Add Item / Upload File</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Pictures are auto-compressed for fast Live Sync.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Paste a Google Drive link for large PDFs, or upload a small file.</p>
         </div>
         <button onclick="app.closeModal('upload-modal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -262,6 +262,20 @@
           <textarea id="upload-desc" rows="2" placeholder="Optional details, remarks, or revision notes..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea>
         </div>
+
+        <!-- Google Drive Link Field (for large PDFs up to 1 TB) -->
+        <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 space-y-1.5">
+          <label class="flex items-center gap-1.5 text-xs font-extrabold uppercase text-blue-700 dark:text-blue-300">
+            <i class="fa-brands fa-google-drive"></i>
+            <span>Google Drive Link (Best for Large PDFs)</span>
+          </label>
+          <input id="upload-drive-url" type="url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+            class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <p class="text-[11px] text-blue-600/90 dark:text-blue-300/80">
+            Upload your big PDF to Google Drive &rarr; Share &rarr; <strong>Anyone with the link can view</strong> &rarr; Copy &amp; paste link here.
+          </p>
+        </div>
+
         <div id="password-extra-fields" class="hidden space-y-3 p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">Optional Credential Details</p>
           <input id="upload-sys-name" type="text" placeholder="System / Machine Name"
@@ -274,11 +288,11 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Upload Picture or File (Optional)</label>
-          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Or Upload Small Picture / File Directly (Optional)</label>
+          <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl cursor-pointer bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
-              <i class="fa-solid fa-cloud-arrow-up text-2xl text-teal-600 dark:text-teal-400 mb-1"></i>
-              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG) or File (PDF, DOC, XLS, ZIP)</p>
+              <i class="fa-solid fa-cloud-arrow-up text-xl text-teal-600 dark:text-teal-400 mb-1"></i>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG) or small File</p>
             </div>
             <input id="upload-file-input" type="file" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.csv" />
           </label>
@@ -334,8 +348,8 @@
     <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto animate-fade">
       <div class="sticky top-0 bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between z-10">
         <div>
-          <h3 class="text-lg font-extrabold text-teal-700 dark:text-teal-400">Upload Machine Drawing</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400" id="pm-upload-subtitle">Attach schematic, PDF, or drawing picture</p>
+          <h3 class="text-lg font-extrabold text-teal-700 dark:text-teal-400">Add Machine Drawing</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" id="pm-upload-subtitle">Paste a Google Drive PDF link or upload a file</p>
         </div>
         <button onclick="app.closeModal('upload-pm-drawing-modal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -352,14 +366,25 @@
           <textarea id="pm-dwg-desc" rows="2" placeholder="Optional notes or revision number..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea>
         </div>
+
+        <!-- Google Drive Link Field for Packing Machine Drawings -->
+        <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 space-y-1.5">
+          <label class="flex items-center gap-1.5 text-xs font-extrabold uppercase text-blue-700 dark:text-blue-300">
+            <i class="fa-brands fa-google-drive"></i>
+            <span>Google Drive Link (Recommended for Big PDFs)</span>
+          </label>
+          <input id="pm-dwg-drive-url" type="url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+            class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Choose Drawing File / Picture *</label>
-          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-teal-300 dark:border-teal-800 rounded-2xl cursor-pointer bg-teal-50/50 dark:bg-teal-950/20 hover:bg-teal-50 transition">
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Or Choose Small Drawing File / Picture (Optional)</label>
+          <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-teal-300 dark:border-teal-800 rounded-2xl cursor-pointer bg-teal-50/50 dark:bg-teal-950/20 hover:bg-teal-50 transition">
             <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
-              <i class="fa-solid fa-compass-drafting text-2xl text-teal-600 dark:text-teal-400 mb-1"></i>
-              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG, WEBP) or File (PDF, CAD, ZIP)</p>
+              <i class="fa-solid fa-compass-drafting text-xl text-teal-600 dark:text-teal-400 mb-1"></i>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Tap to choose Image (JPG, PNG) or small File</p>
             </div>
-            <input id="pm-dwg-file-input" type="file" required class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.csv" />
+            <input id="pm-dwg-file-input" type="file" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt,.csv" />
           </label>
           <div id="pm-dwg-preview-wrap" class="hidden mt-3 flex items-center gap-3 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <img id="pm-dwg-preview-img" class="hidden w-14 h-14 object-cover rounded-lg" alt="preview" />
@@ -373,7 +398,7 @@
           </div>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold shadow-lg hover:opacity-95 transition">
-          <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Upload Drawing &amp; Sync
+          <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Save Drawing &amp; Sync
         </button>
       </form>
     </div>
@@ -457,7 +482,7 @@
     <img id="lightbox-img" src="" alt="Full Preview" class="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()" />
   </div>
 
-  <!-- ==================== MODAL: IN-APP FILE VIEWER (PDF / TEXT / IMAGE) ==================== -->
+  <!-- ==================== MODAL: IN-APP FILE VIEWER (GOOGLE DRIVE / PDF / TEXT / IMAGE) ==================== -->
   <div id="file-viewer-modal" class="hidden fixed inset-0 z-[96] bg-slate-950/90 backdrop-blur-sm flex flex-col p-3 sm:p-5" onclick="app.closeModal('file-viewer-modal')">
     <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 text-white mb-3" onclick="event.stopPropagation()">
       <div class="min-w-0">
@@ -465,8 +490,8 @@
         <p id="fv-subtitle" class="text-[11px] text-slate-300 truncate"></p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <a id="fv-download" href="#" download class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5 shadow">
-          <i class="fa-solid fa-download"></i><span>Download</span>
+        <a id="fv-download" href="#" target="_blank" rel="noopener noreferrer" download class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-download"></i><span id="fv-download-label">Download</span>
         </a>
         <button onclick="app.closeModal('file-viewer-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -576,6 +601,20 @@
     const isAdmin = () => currentUser && (currentUser.role === "OWNER" || currentUser.role === "ADMIN");
     const isOwner = () => currentUser && currentUser.id === OWNER_ID;
 
+    // Convert any Google Drive share link to an embeddable preview URL
+    function toDriveEmbedUrl(url = "") {
+      if (!url) return "";
+      const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      }
+      const openIdMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (openIdMatch && openIdMatch[1]) {
+        return `https://drive.google.com/file/d/${openIdMatch[1]}/preview`;
+      }
+      return url;
+    }
+
     function showToast(msg, type = "success") {
       const colors = {
         success: "bg-emerald-600 text-white",
@@ -612,7 +651,6 @@
           if (parsed.users && Array.isArray(parsed.users)) state.users = parsed.users;
           if (parsed.lines && Array.isArray(parsed.lines)) {
             state.lines = DEFAULT_LINES.slice();
-            // Keep any custom user-added lines
             parsed.lines.forEach(l => {
               if (!state.lines.some(dl => dl.id === l.id)) state.lines.push(l);
             });
@@ -626,21 +664,24 @@
     }
 
     function saveState(pushRemote = true) {
+      let savedLocally = false;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        savedLocally = true;
       } catch (e) {
-        showToast("Storage full! Try removing large files or using smaller images.", "error");
-        return;
+        showToast("Storage full! Use Google Drive links for large PDFs.", "error");
+        return false;
       }
       if (pushRemote && firestoreRef && !isApplyingRemote) {
         const payloadStr = JSON.stringify(state);
         if (payloadStr.length > 900000) {
           showToast("Saved locally (data near 1MB cloud sync limit).", "info");
-          return;
+          return savedLocally;
         }
         setDoc(firestoreRef, { data: state, updatedAt: Date.now() }, { merge: true })
           .catch(err => console.warn("Sync write error:", err));
       }
+      return savedLocally;
     }
 
     async function initFirebase() {
@@ -664,7 +705,6 @@
           if (Array.isArray(remote.packingMachines)) state.packingMachines = remote.packingMachines;
           if (Array.isArray(remote.packingDrawings)) state.packingDrawings = remote.packingDrawings;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          // Refresh current user role/name if updated
           if (currentUser) {
             const match = state.users.find(u => u.id === currentUser.id);
             if (match) currentUser = match;
@@ -705,7 +745,7 @@
     }
 
     // Image Compression using Canvas
-    function compressImage(file, maxW = 1024, quality = 0.72) {
+    function compressImage(file, maxW = 800, quality = 0.62) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -729,7 +769,7 @@
       });
     }
 
-    // Public App API (attached to window for inline handlers)
+    // Public App API
     window.app = {
       navigate(view, lineId = null, sectionId = null) {
         if (view === "line" && lineId === "packing_machines") {
@@ -807,29 +847,38 @@
         $("upload-modal").classList.remove("hidden");
       },
 
-      openLightbox(itemId) {
-        const item = state.items.find(x => x.id === itemId);
-        if (!item || !item.file?.dataUrl) return;
-        $("lightbox-title").textContent = item.title;
-        $("lightbox-img").src = item.file.dataUrl;
-        $("lightbox-download").href = item.file.dataUrl;
-        $("lightbox-download").download = item.file.name || "image.jpg";
-        $("lightbox-modal").classList.remove("hidden");
-      },
-
       openFileViewer(sourceType, id) {
         const record = sourceType === "pm"
           ? state.packingDrawings.find(x => x.id === id)
           : state.items.find(x => x.id === id);
-        if (!record || !record.file?.dataUrl) return;
+        if (!record) return;
 
+        const body = $("fv-body");
+        const dlBtn = $("fv-download");
+        const dlLabel = $("fv-download-label");
+
+        // Case 1: Google Drive Link
+        if (record.driveUrl) {
+          const embedUrl = toDriveEmbedUrl(record.driveUrl);
+          $("fv-title").textContent = record.title;
+          $("fv-subtitle").textContent = "Google Drive Cloud PDF / Document";
+          dlBtn.href = record.driveUrl;
+          dlBtn.removeAttribute("download");
+          dlLabel.textContent = "Open in Drive";
+          body.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" class="w-full h-full border-0 bg-white" allow="autoplay"></iframe>`;
+          $("file-viewer-modal").classList.remove("hidden");
+          return;
+        }
+
+        // Case 2: Uploaded Local File / Image
+        if (!record.file?.dataUrl) return;
         const file = record.file;
         $("fv-title").textContent = record.title;
         $("fv-subtitle").textContent = `${file.name || 'File'} • ${formatBytes(file.size)}`;
-        $("fv-download").href = file.dataUrl;
-        $("fv-download").download = file.name || "file";
+        dlBtn.href = file.dataUrl;
+        dlBtn.setAttribute("download", file.name || "file");
+        dlLabel.textContent = "Download";
 
-        const body = $("fv-body");
         const mime = (file.type || "").toLowerCase();
         const nameLower = (file.name || "").toLowerCase();
 
@@ -853,7 +902,7 @@
               </div>
               <div>
                 <h5 class="text-base font-extrabold">${escapeHtml(file.name || 'Attached File')}</h5>
-                <p class="text-xs text-slate-500 mt-1">This file type (${escapeHtml(mime || 'document')}) cannot be previewed directly inside the browser. Tap below to download and open it.</p>
+                <p class="text-xs text-slate-500 mt-1">This file type cannot be previewed directly inside the browser. Tap below to download and open it.</p>
               </div>
               <a href="${file.dataUrl}" download="${escapeHtml(file.name || 'file')}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">
                 <i class="fa-solid fa-download"></i>Download File
@@ -887,7 +936,7 @@
         $("upload-pm-drawing-form").reset();
         $("pm-dwg-preview-wrap").classList.add("hidden");
         const pm = state.packingMachines.find(m => m.id === pmId);
-        $("pm-upload-subtitle").textContent = pm ? `Uploading drawing for: ${pm.name}` : "Attach schematic, PDF, or drawing picture";
+        $("pm-upload-subtitle").textContent = pm ? `Add drawing for: ${pm.name}` : "Paste Google Drive link or upload a file";
         $("upload-pm-drawing-modal").classList.remove("hidden");
       },
 
@@ -897,16 +946,6 @@
         saveState();
         showToast("Drawing deleted.");
         render();
-      },
-
-      openPmLightbox(dwgId) {
-        const d = state.packingDrawings.find(x => x.id === dwgId);
-        if (!d || !d.file?.dataUrl) return;
-        $("lightbox-title").textContent = d.title;
-        $("lightbox-img").src = d.file.dataUrl;
-        $("lightbox-download").href = d.file.dataUrl;
-        $("lightbox-download").download = d.file.name || "drawing.jpg";
-        $("lightbox-modal").classList.remove("hidden");
       },
 
       deleteItem(itemId) {
@@ -1022,7 +1061,6 @@
 
     // ==================== RENDER FUNCTIONS ====================
     function render() {
-      // Update bottom nav active state
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const target = btn.dataset.nav;
         const active = (target === "home" && (currentView === "home" || currentView === "line" || currentView === "section")) || target === currentView;
@@ -1054,7 +1092,7 @@
     function renderSearchResults() {
       const q = searchQuery.trim().toLowerCase();
       const matchedLines = state.lines.filter(l => (l.name + " " + l.desc).toLowerCase().includes(q));
-      const matchedItems = state.items.filter(i => (i.title + " " + (i.desc || "") + " " + (i.file?.name || "")).toLowerCase().includes(q));
+      const matchedItems = state.items.filter(i => (i.title + " " + (i.desc || "") + " " + (i.file?.name || "") + " " + (i.driveUrl || "")).toLowerCase().includes(q));
       const matchedPwds = state.passwords.filter(p => (p.label + " " + (p.username || "") + " " + (p.notes || "")).toLowerCase().includes(q));
 
       return `
@@ -1077,14 +1115,14 @@
 
           ${matchedItems.length ? `
             <div class="space-y-2">
-              <h2 class="text-xs font-extrabold uppercase text-slate-500">Files &amp; Snaps (${matchedItems.length})</h2>
+              <h2 class="text-xs font-extrabold uppercase text-slate-500">Files, Drive Links &amp; Snaps (${matchedItems.length})</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 ${matchedItems.map(i => {
                   const l = state.lines.find(x => x.id === i.lineId);
                   const s = SECTIONS.find(x => x.id === i.sectionId);
                   return `
                     <div onclick="app.navigate('section', '${i.lineId}', '${i.sectionId}')" class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500">
-                      <p class="text-[10px] font-bold uppercase text-teal-600">${escapeHtml(l?.name || '')} • ${escapeHtml(s?.short || '')}</p>
+                      <p class="text-[10px] font-bold uppercase text-teal-600">${escapeHtml(l?.name || '')} • ${escapeHtml(s?.short || '')} ${i.driveUrl ? '• Google Drive' : ''}</p>
                       <h3 class="text-sm font-extrabold mt-0.5">${escapeHtml(i.title)}</h3>
                       ${i.desc ? `<p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(i.desc)}</p>` : ''}
                     </div>
@@ -1140,7 +1178,7 @@
             <div class="flex items-center gap-2 shrink-0">
               ${isAdmin() ? `
                 <button onclick="app.openQuickUploadModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95 transition">
-                  <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload
+                  <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload / Link
                 </button>
                 <button onclick="app.openAddLineModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md transition">
                   <i class="fa-solid fa-plus mr-1.5"></i>Add Line
@@ -1157,7 +1195,7 @@
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
               <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${totalItems}</p>
-              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Total Files &amp; Notes</p>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Total Files &amp; Links</p>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
               <p class="text-2xl sm:text-3xl font-extrabold text-amber-500">${totalImgs}</p>
@@ -1229,12 +1267,11 @@
             </div>
             ${isAdmin() ? `
               <button onclick="app.openQuickUploadModal('${line.id}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#0B2545] text-white text-xs sm:text-sm font-bold shadow-md">
-                <i class="fa-solid fa-plus mr-1.5"></i>Upload to ${escapeHtml(line.name)}
+                <i class="fa-solid fa-plus mr-1.5"></i>Add to ${escapeHtml(line.name)}
               </button>
             ` : ''}
           </div>
 
-          <!-- 6 Vibrant Color-Coded Boxes -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             ${SECTIONS.map(sec => {
               const itemsCount = state.items.filter(i => i.lineId === line.id && i.sectionId === sec.id).length
@@ -1277,7 +1314,6 @@
 
       return `
         <div class="space-y-5 animate-fade">
-          <!-- Header Card -->
           <div class="rounded-3xl bg-gradient-to-br ${sec.grad} text-white p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
               <button onclick="app.navigate('line', '${line.id}')" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0">
@@ -1290,15 +1326,13 @@
             </div>
             ${isAdmin() ? `
               <button onclick="app.openQuickUploadModal('${line.id}', '${sec.id}')" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-md hover:bg-slate-100 transition shrink-0">
-                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>${sec.id === 'password' ? 'Upload Snap / File' : 'Add / Upload'}
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>${sec.id === 'password' ? 'Upload / Link' : 'Add / Drive Link'}
               </button>
             ` : ''}
           </div>
 
           ${sec.id === "password" ? `
-            <!-- ==================== PASSWORD NOTEBOOK PAGE ==================== -->
             <div class="bg-[#fffdf7] dark:bg-slate-900 rounded-3xl border-2 border-rose-200 dark:border-rose-900 shadow-md overflow-hidden">
-              <!-- Notebook Spiral/Header Bar -->
               <div class="bg-gradient-to-r from-rose-600 to-red-700 text-white px-5 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                   <i class="fa-solid fa-book text-lg"></i>
@@ -1358,7 +1392,6 @@
                   </div>
                 `}
 
-                <!-- Lined Notebook Entries List -->
                 ${pwdList.length === 0 ? `
                   <div class="py-8 text-center text-slate-400 text-xs sm:text-sm border border-dashed border-rose-200 dark:border-rose-900 rounded-2xl">
                     <i class="fa-solid fa-book-open text-2xl mb-2 text-rose-300"></i>
@@ -1431,15 +1464,16 @@
               <div class="w-16 h-16 mx-auto rounded-2xl ${sec.lightBg} ${sec.text} flex items-center justify-center text-2xl mb-3">
                 <i class="fa-solid ${sec.icon}"></i>
               </div>
-              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No files or snaps uploaded yet</h3>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No files or Drive links added yet</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                ${isAdmin() ? 'Tap "Add / Upload" above to add pictures, PDFs, notes, or credentials.' : 'Admins can upload files and pictures here.'}
+                ${isAdmin() ? 'Tap "Add / Drive Link" above to link large Google Drive PDFs or upload snaps.' : 'Admins can add files and Google Drive links here.'}
               </p>
             </div>
           ` : `
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               ${list.map(item => {
                 const isImg = Boolean(item.file?.isImage);
+                const hasDrive = Boolean(item.driveUrl);
                 const dateStr = new Date(item.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
                 const sId = `sec-cred-${item.id}`;
                 const bId = `btn-cred-${item.id}`;
@@ -1448,6 +1482,11 @@
                     ${isImg ? `
                       <div onclick="app.openFileViewer('item', '${item.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
                         <img src="${item.file.dataUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    ` : hasDrive ? `
+                      <div onclick="app.openFileViewer('item', '${item.id}')" class="h-32 bg-blue-50 dark:bg-blue-950/30 cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 text-4xl gap-1">
+                        <i class="fa-brands fa-google-drive"></i>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider">Google Drive PDF • Tap to Open</span>
                       </div>
                     ` : item.file ? `
                       <div onclick="app.openFileViewer('item', '${item.id}')" class="h-32 ${sec.lightBg} cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center ${sec.text} text-4xl gap-1">
@@ -1481,7 +1520,16 @@
                       ` : ''}
                       <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <p class="text-[10px] text-slate-400">By ${escapeHtml(item.uploadedBy || 'Admin')} • ${dateStr}</p>
-                        ${item.file?.dataUrl ? `
+                        ${hasDrive ? `
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="app.openFileViewer('item', '${item.id}')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-eye mr-1"></i>Preview
+                            </button>
+                            <a href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
+                              <i class="fa-brands fa-google-drive mr-1"></i>Drive
+                            </a>
+                          </div>
+                        ` : item.file?.dataUrl ? `
                           <div class="flex items-center gap-1.5 shrink-0">
                             <button onclick="app.openFileViewer('item', '${item.id}')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
                               <i class="fa-solid fa-eye mr-1"></i>Open
@@ -1530,7 +1578,7 @@
               </div>
               <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No packing machines added yet</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                ${isAdmin() ? 'Tap "Add Packing Machine" above to add machines and upload their drawings.' : 'Admins can add packing machines and drawings here.'}
+                ${isAdmin() ? 'Tap "Add Packing Machine" above to add machines and link their Google Drive drawings.' : 'Admins can add packing machines and drawings here.'}
               </p>
             </div>
           ` : `
@@ -1586,7 +1634,7 @@
             </div>
             ${isAdmin() ? `
               <button onclick="app.openUploadPmDrawingModal('${pm.id}')" class="px-4 py-2.5 rounded-xl bg-white text-teal-800 text-xs sm:text-sm font-extrabold shadow-md hover:bg-slate-100 transition shrink-0">
-                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Drawing
+                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Add Drawing / Drive Link
               </button>
             ` : ''}
           </div>
@@ -1596,21 +1644,27 @@
               <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/30 text-teal-600 flex items-center justify-center text-2xl mb-3">
                 <i class="fa-solid fa-compass-drafting"></i>
               </div>
-              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No drawings uploaded for ${escapeHtml(pm.name)}</h3>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-white">No drawings added for ${escapeHtml(pm.name)}</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                ${isAdmin() ? 'Tap "Upload Drawing" above to attach PDFs, schematics, or pictures.' : 'Admins can upload machine drawings here.'}
+                ${isAdmin() ? 'Tap "Add Drawing / Drive Link" above to attach PDFs or Google Drive links.' : 'Admins can upload machine drawings here.'}
               </p>
             </div>
           ` : `
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               ${drawings.map(d => {
                 const isImg = Boolean(d.file?.isImage);
+                const hasDrive = Boolean(d.driveUrl);
                 const dateStr = new Date(d.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
                 return `
                   <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
                     ${isImg ? `
                       <div onclick="app.openFileViewer('pm', '${d.id}')" class="relative h-48 bg-slate-200 dark:bg-slate-800 cursor-pointer group overflow-hidden">
                         <img src="${d.file.dataUrl}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    ` : hasDrive ? `
+                      <div onclick="app.openFileViewer('pm', '${d.id}')" class="h-32 bg-blue-50 dark:bg-blue-950/30 cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center text-blue-600 dark:text-blue-400 text-4xl gap-1">
+                        <i class="fa-brands fa-google-drive"></i>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider">Google Drive PDF • Tap to Open</span>
                       </div>
                     ` : `
                       <div onclick="app.openFileViewer('pm', '${d.id}')" class="h-32 bg-teal-50 dark:bg-teal-950/30 cursor-pointer hover:opacity-90 transition flex flex-col items-center justify-center text-teal-600 text-4xl gap-1">
@@ -1630,7 +1684,16 @@
                       ${d.desc ? `<p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(d.desc)}</p>` : ''}
                       <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <p class="text-[10px] text-slate-400">By ${escapeHtml(d.uploadedBy || 'Admin')} • ${dateStr}</p>
-                        ${d.file?.dataUrl ? `
+                        ${hasDrive ? `
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="app.openFileViewer('pm', '${d.id}')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">
+                              <i class="fa-solid fa-eye mr-1"></i>Preview
+                            </button>
+                            <a href="${escapeHtml(d.driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
+                              <i class="fa-brands fa-google-drive mr-1"></i>Drive
+                            </a>
+                          </div>
+                        ` : d.file?.dataUrl ? `
                           <div class="flex items-center gap-1.5 shrink-0">
                             <button onclick="app.openFileViewer('pm', '${d.id}')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">
                               <i class="fa-solid fa-eye mr-1"></i>Open
@@ -1656,7 +1719,6 @@
         <div class="max-w-3xl mx-auto space-y-5 animate-fade">
           <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">Settings &amp; Profile</h1>
 
-          <!-- Profile Card -->
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 class="text-lg font-extrabold">${escapeHtml(currentUser.name)}</h2>
@@ -1672,7 +1734,6 @@
             </div>
           </div>
 
-          <!-- Owner Only: Manage User Access -->
           ${isOwner() ? `
             <div class="bg-purple-50 dark:bg-purple-950/30 rounded-3xl p-5 border border-purple-200 dark:border-purple-800 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1686,7 +1747,6 @@
             </div>
           ` : ''}
 
-          <!-- Change / Reset Password -->
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h3 class="text-base font-extrabold mb-3">Change / Reset Password</h3>
             <form id="change-pwd-form" class="space-y-3">
@@ -1706,7 +1766,6 @@
             </form>
           </div>
 
-          <!-- JSON Backup & Restore -->
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h3 class="text-base font-extrabold mb-3">Backup &amp; Restore (JSON)</h3>
             <div class="flex flex-wrap gap-3">
@@ -1820,6 +1879,8 @@
               if (Array.isArray(parsed.items)) state.items = parsed.items;
               if (Array.isArray(parsed.users)) state.users = parsed.users;
               if (Array.isArray(parsed.passwords)) state.passwords = parsed.passwords;
+              if (Array.isArray(parsed.packingMachines)) state.packingMachines = parsed.packingMachines;
+              if (Array.isArray(parsed.packingDrawings)) state.packingDrawings = parsed.packingDrawings;
               saveState();
               showToast("Backup restored successfully!");
               render();
@@ -1884,7 +1945,7 @@
       const isImage = file.type.startsWith("image/");
       let dataUrl;
       if (isImage) {
-        dataUrl = await compressImage(file, 1024, 0.72);
+        dataUrl = await compressImage(file, 800, 0.62);
       } else {
         dataUrl = await new Promise((res) => {
           const r = new FileReader();
@@ -1912,6 +1973,7 @@
       const sectionId = $("upload-section").value;
       const title = $("upload-title").value.trim();
       const desc = $("upload-desc").value.trim();
+      const driveUrl = $("upload-drive-url").value.trim();
 
       const newItem = {
         id: "itm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -1919,6 +1981,7 @@
         sectionId,
         title,
         desc,
+        driveUrl: driveUrl || "",
         cred: sectionId === "password" ? {
           system: $("upload-sys-name").value.trim(),
           user: $("upload-sys-user").value.trim(),
@@ -1930,7 +1993,11 @@
       };
 
       state.items.unshift(newItem);
-      saveState();
+      const ok = saveState();
+      if (!ok) {
+        state.items.shift();
+        return;
+      }
       app.closeModal("upload-modal");
       showToast("Saved & synced successfully!");
       currentView = "section";
@@ -1991,7 +2058,7 @@
       const isImage = file.type.startsWith("image/");
       let dataUrl;
       if (isImage) {
-        dataUrl = await compressImage(file, 1024, 0.72);
+        dataUrl = await compressImage(file, 800, 0.62);
       } else {
         dataUrl = await new Promise((res) => {
           const r = new FileReader();
@@ -2015,30 +2082,38 @@
 
     $("upload-pm-drawing-form").onsubmit = (e) => {
       e.preventDefault();
-      if (!selectedPmDrawingFile) return showToast("Please select a drawing file or image.", "error");
       const title = $("pm-dwg-title").value.trim();
       const desc = $("pm-dwg-desc").value.trim();
+      const driveUrl = $("pm-dwg-drive-url").value.trim();
+      if (!driveUrl && !selectedPmDrawingFile) {
+        return showToast("Please paste a Google Drive link or select a file.", "error");
+      }
       state.packingDrawings.unshift({
         id: "pmd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         machineId: activePackingMachineId,
         title,
         desc,
-        file: selectedPmDrawingFile,
+        driveUrl: driveUrl || "",
+        file: selectedPmDrawingFile || null,
         uploadedBy: `${currentUser.name} (${currentUser.id})`,
         createdAt: Date.now()
       });
-      saveState();
+      const ok = saveState();
+      if (!ok) {
+        state.packingDrawings.shift();
+        return;
+      }
       app.closeModal("upload-pm-drawing-modal");
-      showToast("Drawing uploaded & synced!");
+      showToast("Drawing saved & synced!");
       render();
     };
+
     // ==================== INITIALIZATION ====================
     function init() {
       applyTheme();
       loadLocalState();
       initFirebase();
 
-      // 2-Second Welcome / Splash Screen Transition
       setTimeout(() => {
         const splash = $("splash-screen");
         splash.style.opacity = "0";
